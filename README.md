@@ -84,3 +84,15 @@ original loaders and recipes. New code does not retrain or relabel those weights
 ## Optional shared explicit fresh initialization
 
 See [the separate Glimmer / Meta Glimmer scoped API](SCOPED.md) for one owner-integrated addon with distinct interface/lane identities, authentic completed caches, strict FULL restore and RAW hidden-response inference. Four shared installed synthetic cases do not qualify native NF4 execution or change the measured LR ties.
+
+## Merge trained sliders
+
+Install the shared merge package and this product in the same environment.
+
+```bash
+python -m pip install 'particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging'
+python -m pip install '.[merge]'
+particle-slider-merge --model glimmer-modern --slider first.pt 1.25 --slider second.pt -0.75 --out combined.safetensors
+```
+
+The result is one exact, independently routed adapter. Its outer strength scales the signed contributions together. Size grows with the source payloads. For the NF4 product, install native-candidate and use glimmer-native. With the original core 0.15.2 wheel, call `glimmer_modern_merge.merge.open_inference` or `glimmer_native_merge.merge.open_inference` with the same native request and options as for the first source.

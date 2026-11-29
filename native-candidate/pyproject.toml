@@ -25,7 +25,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+merge = ["particle-slider-merging>=0.2,<0.3"]
 test = ["pytest>=8,<10", "build>=1"]
+
+[project.entry-points."particle_sliders.merge_backends"]
+glimmer-native = "glimmer_native_merge:merge"
 
 [project.entry-points."particle_sliders.response_backends"]
 glimmer-native = "glimmer_native.lifecycle:BACKEND"
