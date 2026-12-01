@@ -123,7 +123,7 @@
       "bitsandbytes/diagnostics/main.py": "d3ca45b8a8d0ae5b735728fb177721df548f25c23a3c6892c9542db341ad4c9a",
       "bitsandbytes/diagnostics/utils.py": "102888dbbf6387bf3defb45664520e9264c91b88353bf62240bc0fe2249aed3c",
       "bitsandbytes/functional.py": "520a9e9d3afba11124734df60e48a27e38b6389305df888834405b435e285817",
-      "bitsandbytes/libbitsandbytes_cuda128.so": "d6dd06a7bf8b2ecc43dd7d7dc5b558dc70884fd193252a8597ee065a9c8b0f4e",
+      "bitsandbytes/libbitsandbytes_cuda126.so": "06591d798fae702dd4ec814824dfddb402f1f099cdf1ad0dafa767f48b35dcec",
       "bitsandbytes/nn/__init__.py": "69338d130d2b0abe714edf71c365feb1ba5727170583e317364b05c57b602ffe",
       "bitsandbytes/nn/modules.py": "f7ab2160681e2f089caae80d6fd283ac6a9b9f1b82269e6f395c3b046faf606e",
       "bitsandbytes/nn/parametrize.py": "b527362228f8ab52767af19d0fb9d517c358f5d55d691ebbf24296d557bb6c03",
@@ -799,13 +799,13 @@
     "version": "0.23.3"
   },
   "torch": {
-    "runtime": "2.9.1+cu128",
+    "runtime": "2.13.0+cu126",
     "sources": {
-      "torch/__init__.py": "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288",
-      "torch/lib/libc10_cuda.so": "2f6027b42aee93b5db3f814b92dfbe179074cc928eebad85804b6a266214d5f7",
-      "torch/lib/libtorch_cuda.so": "02250527966ae122ccfc89d0306736874f9c619ba04431871ef76175e7253b66"
+      "torch/__init__.py": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1",
+      "torch/lib/libc10_cuda.so": "598ccb098cf51f1b4b452f4a7089a9cdd19fb7788be3509bce63061adb845854",
+      "torch/lib/libtorch_cuda.so": "66d916674a414a3f8facd58901630be77b82c68a8cdc0175269b624c41bd5310"
     },
-    "version": "2.9.1"
+    "version": "2.13.0"
   },
   "transformers": {
     "sources": {
