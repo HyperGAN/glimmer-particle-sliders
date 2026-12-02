@@ -10,7 +10,7 @@ import uuid
 from . import EXECUTION, LAYERS, VOCAB, WIDTH
 from .assets import TARGET, digest
 
-VERSIONS = {"torch": "2.9.1", "transformers": "5.22.1", "bitsandbytes": "0.50.2",
+VERSIONS = {"torch": "2.13.0", "transformers": "5.22.1", "bitsandbytes": "0.50.2",
             "accelerate": "1.15.0", "safetensors": "0.8.0", "tokenizers": "0.23.3",
             "huggingface-hub": "2.4.0", "numpy": "2.5.4"}
 QUANTIZATION = dict(load_in_4bit=True, bnb_4bit_quant_type="nf4",
@@ -42,7 +42,7 @@ def runtime_sources():
         else:
             selected = [f for f in dist.files or () if str(f).startswith((package + "/", package + ".libs/"))
                         and (str(f).endswith(".py") or (name in {"safetensors", "tokenizers", "numpy"} and str(f).endswith(".so"))
-                             or str(f).endswith("/libbitsandbytes_cuda128.so"))]
+                             or str(f).endswith("/libbitsandbytes_cuda126.so"))]
         if not selected:
             raise ValueError("native implementation sources absent: " + name)
         files = {str(f): digest(dist.locate_file(f)) for f in selected}
@@ -51,8 +51,8 @@ def runtime_sources():
         result[name] = dict(version=dist.version, sources=files,
                             sources_sha256=hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest())
     import torch
-    if torch.__version__ != "2.9.1+cu128" or torch.version.cuda != "12.8":
-        raise ValueError("this candidate explicitly requires Torch2.9.1+cu128")
+    if torch.__version__ != "2.13.0+cu126" or torch.version.cuda != "12.6":
+        raise ValueError("this candidate explicitly requires Torch2.13.0+cu126")
     return result
 
 

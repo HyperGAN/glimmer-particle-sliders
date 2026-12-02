@@ -1,5 +1,7 @@
 # Native Glimmer NF4 candidate
 
+The current native candidate uses PyTorch 2.13.0+cu126. Earlier readiness and numerical receipts describe the previous wheel set. Check the new candidate on the target GPU before reusing performance, memory or model-output measurements.
+
 This independent subproject prepares the actual pinned Muse-Glimmer-30B text
 tower for the shared response lifecycle. Its earlier mechanical update/resume and public RAW/OFF evidence remain available. The completed finished-text RAW32
 comparison now keeps **G0.0001 and G0.001 tied best** at mean ON−OFF gain+1.0
@@ -17,7 +19,7 @@ The [archived locks](https://github.com/HyperGAN/glimmer-particle-sliders/blob/f
 
 ## Exact candidate route
 
-Use Python 3.12 and Torch 2.9.1+cu128 in a new environment. Install this subproject
+Use Python 3.12 and Torch 2.13.0+cu126 in a new environment. Install this subproject
 from an immutable product commit:
 
 ```sh
