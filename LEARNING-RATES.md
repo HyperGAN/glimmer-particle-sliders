@@ -44,6 +44,7 @@ Both options are retained; the order is not a default choice. For configuration
 inspection, choose either complete tied option dictionary explicitly:
 
 ```python
+# Run with the original ParticleGAN 0.11.1 product and core.
 from glimmer_native.lifecycle import config
 
 # candidate_options is one of the two tied_rate_overrides in the linked JSON.
@@ -59,10 +60,10 @@ completed-update endpoint, not a32-step replacement schedule. This call only
 constructs a configuration; use existing saved RAW32 artifacts rather than
 retraining them. Exact continuation needs the original complete source/data/
 SessionConfig; changing a rate or this documentation does not rebind a checkpoint.
-The factory and inherited defaults remain unchanged: optimized G0.012, D
-multiplier1.5, bank multiplier2.5. Optional finite positive rates reject booleans;
-explicit `ema_decay=None` and RAW weights are required for new work. Do not add
-weight EMA, checkpoint averaging or an EMA comparison.
+The measured cohort used a default G rate of 0.012, D multiplier of 1.5 and
+bank multiplier of 2.5. Fresh ParticleGAN 0.16.0 training uses the stock
+Unified v17 defaults unless the caller supplies rates. New sessions require
+`ema_decay=None` and RAW weights.
 
 The root width12 FP32 CPU fixture is a separate software route; native6656
 requires its original assets, numerical profile and caller-owned admission. No

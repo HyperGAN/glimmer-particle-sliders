@@ -1,5 +1,8 @@
 # Memory requirements
 
+The estimates below cover the earlier ParticleGAN 0.11.1 native cohort. Unified
+v17 memory usage on the current native runtime awaits a GPU measurement.
+
 | Operation/profile | GPU count | Calculated VRAM per GPU (GiB) | Calculated host RAM (GiB) | Input limits / precision |
 |---|---:|---:|---:|---|
 | Native NF4 conditioning / teachers | 1 | 24 | 14 | one prompt ≤ 128 tokens; NF4 nested scales/BF16 compute; eager; one GPU |

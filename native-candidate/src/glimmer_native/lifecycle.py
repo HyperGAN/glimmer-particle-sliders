@@ -4,6 +4,8 @@ import json
 import math
 from pathlib import Path
 
+from particlegan.recipes import DEFAULT_RECIPE
+
 from particle_sliders.inference import InferenceBackend, InferenceBinding, native_identity
 from particle_sliders.lifecycle import Binding, EvaluationRows, SessionConfig
 from particle_sliders.engine import ConditionalParticleGAN, PG_VERSION
@@ -81,7 +83,7 @@ def prepare(options):
         game = ConditionalParticleGAN(native, prepared["train"], critic, conditions=conditions,
             particles=native.particles, response_domain="continuous_vector",
             total_steps=options.get("steps", 64), batch_size=options.get("batch", 2), seed=options.get("seed", 7),
-            pg_source_profile=PROFILE, penalty_input_domain=DOMAIN, recipe_overrides=rates(options))
+            pg_source_profile=PROFILE, penalty_input_domain=DOMAIN, preset=DEFAULT_RECIPE, recipe_overrides=rates(options))
         spec = INFERENCE.specification(native, model_identity=native.identity, protocol=PROTOCOL,
             configuration=dict(execution_profile=EXECUTION, pg_source_profile=PROFILE,
                 penalty_input_domain=DOMAIN, base_precision="bfloat16", seed=options.get("seed", 7)))

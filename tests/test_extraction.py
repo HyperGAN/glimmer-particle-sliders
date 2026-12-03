@@ -26,7 +26,7 @@ def test_installed_runtime_files_retain_exact_reviewed_source_bytes():
 
 def test_independent_namespace_and_exact_entrypoint_registration():
     assert importlib.util.find_spec('glimmer_slider') is None
-    assert importlib.metadata.version('meta-glimmer-modern-response')=='0.2.0'
+    assert importlib.metadata.version('meta-glimmer-modern-response')=='0.3.0'
     for group in ('particle_sliders.response_backends','particle_sliders.inference_backends'):
         entries=list(importlib.metadata.entry_points(group=group,name='glimmer-modern'))
         assert len(entries)==1
@@ -37,8 +37,8 @@ def test_source_lock_relocation_and_cleared_core_pin():
     from glimmer_modern.provenance import verify_sources
     from glimmer_modern import PROTOCOL, INITIALIZATION_POLICY
     _,identity=verify_sources()
-    assert identity['core_commit']=='ec1161f5d74481be3540cb0dfa63d0e8f8b54e90'
-    assert PROTOCOL=='glimmer-modern-final-hidden-hg-hndl-engine-v5-cpu'
+    assert identity['core_commit']=='317e0c1c1a234db5d440ab3fad97f50b62e0a04b'
+    assert PROTOCOL=='glimmer-modern-final-hidden-hg-hndl-engine-v6-cpu'
     assert INITIALIZATION_POLICY=='cpu-sha256-component-streams-v1'
 
 

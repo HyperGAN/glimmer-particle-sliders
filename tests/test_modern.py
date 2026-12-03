@@ -44,13 +44,13 @@ def test_installed_identity_and_dependency_split():
     import particle_sliders.engine as game
     assert 'site-packages' in str(Path(glimmer_modern.__file__))
     assert 'site-packages' in inspect.getsourcefile(game.ConditionalParticleGAN)
-    assert importlib.metadata.version('particlegan') == '0.11.1'
+    assert importlib.metadata.version('particlegan') == '0.16.0'
     assert importlib.metadata.version('hndl') == '0.10.0'
     assert 'glimmer_slider.upstream' not in sys.modules
     assert 'glimmer_slider.training' not in sys.modules
     from glimmer_modern.provenance import verify_sources
     _, identity = verify_sources()
-    assert identity['core_commit'] == 'ec1161f5d74481be3540cb0dfa63d0e8f8b54e90'
+    assert identity['core_commit'] == '317e0c1c1a234db5d440ab3fad97f50b62e0a04b'
     assert identity['hypergan_commit'] == '5f368a3770cf5bdae0448995c9f76e29af8049f7'
 
 
@@ -125,6 +125,10 @@ def test_cpu_config_defaults_to_raw_without_ema(config,tmp_path):
     artifact = tmp_path/'raw.pt'
     ids = [1,10,12]
     with open_response(config) as run:
+        from particlegan import get_recipe
+
+        assert run.game.recipe == get_recipe("unified_v17", batch_size=2,
+            num_particles=128, z_dim=4, total_steps=config.options["steps"])
         assert run.ema.decay is None and run.ema.values is None
         run.step()
         assert run.ema.decay is None and run.ema.values is None
@@ -569,7 +573,7 @@ def test_initial_game_bytes_independent_of_caller_rng_and_seed_positive_control(
             selected=cpu_config(config.options['data_file'],seed=run_seed,model_seed=41)
             with open_response(selected) as run:
                 native=run.game.backend
-                assert run.config.cohort==PROTOCOL=='glimmer-modern-final-hidden-hg-hndl-engine-v5-cpu'
+                assert run.config.cohort==PROTOCOL=='glimmer-modern-final-hidden-hg-hndl-engine-v6-cpu'
                 assert native.metadata()['initialization']==dict(policy=INITIALIZATION_POLICY,seed=run_seed)
                 inference_config=run.binding.inference.configuration
                 assert inference_config['initialization_policy']==INITIALIZATION_POLICY

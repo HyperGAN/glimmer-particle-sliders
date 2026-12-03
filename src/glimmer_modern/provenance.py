@@ -12,6 +12,7 @@ def verify_sources():
     dependency = importlib.metadata.distribution("particle-sliders-core")
     origin = json.loads(dependency.read_text("direct_url.json") or "{}")
     if (dependency.version != lock["core_version"] or origin.get("url") != lock["core_repository"]
+            or origin.get("subdirectory") != lock["core_subdirectory"]
             or origin.get("vcs_info", {}).get("commit_id") != lock["core_commit"]):
         raise ValueError("installed shared-core version/Git origin differs; use the original cohort")
     if Path(particle_sliders.__file__).resolve() != Path(dependency.locate_file("particle_sliders/__init__.py")).resolve():

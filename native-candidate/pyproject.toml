@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glimmer-native-response-candidate"
-version = "0.2.0"
+version = "0.3.0"
 description = "Explicit native6656 single-device NF4 Glimmer source cohort; numerical qualification pending"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -20,8 +20,8 @@ dependencies = [
   "numpy==2.5.4",
   "hndl==0.10.0",
   "hypergan @ git+https://github.com/HyperGAN/HyperGAN.git@5f368a3770cf5bdae0448995c9f76e29af8049f7",
-  "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@ec1161f5d74481be3540cb0dfa63d0e8f8b54e90#subdirectory=packages/particle-sliders-core",
-  "particlegan==0.11.1",
+  "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@317e0c1c1a234db5d440ab3fad97f50b62e0a04b#subdirectory=packages/particle-sliders-core",
+  "particlegan==0.16.0",
 ]
 
 [project.optional-dependencies]
