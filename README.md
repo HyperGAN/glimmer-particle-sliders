@@ -21,13 +21,15 @@ publication from the saved RAW. [Shared training implementation](https://github.
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
-## Prior studies and releases
+## Shared response packages and prior studies
 
 **Calculated memory:** Native NF4 text-response training: **28 GiB GPU / 14 GiB host**, batch 2/128 tokens, checkpointed. Same Muse-Glimmer backbone as the other Glimmer interface. [Full memory ledger and limits](MEMORY.md). These are planning estimates, not measured peaks.
 
-The earlier CPU fixture and native response study use shared core **0.15.2** at
-`ec1161f5d74481be3540cb0dfa63d0e8f8b54e90` and published **ParticleGAN 0.11.1**.
-New training uses fresh protocol identities. Earlier checkpoints retain their original environments.
+The maintained response packages use shared core **0.16.0** and the stock
+**Unified v17** formulation in **ParticleGAN 0.16.0** for fresh training.
+The [previous CPU fixture and native response study](https://github.com/HyperGAN/glimmer-particle-sliders/tree/fbc67492e6973300b458a78aaf9cb4dc62231de3)
+used shared core 0.15.2 and ParticleGAN 0.11.1. Load their checkpoints with
+those original packages.
 
 The root `glimmer_modern` package provides the width-12 FP32 CPU response
 fixture. The separate [native NF4 package](native-candidate/README.md) keeps the
@@ -47,7 +49,7 @@ python -m pip install 'git+https://github.com/HyperGAN/glimmer-particle-sliders.
 Use a fresh environment. The installed product pins the exact shared-core Git
 commit; its source guard checks the complete installed core inventory and
 actual immutable VCS origin. Its new CPU protocol is
-`glimmer-modern-final-hidden-hg-hndl-engine-v5-cpu`. Native installation uses the
+`glimmer-modern-final-hidden-hg-hndl-engine-v6-cpu`. Native installation uses the
 separate subdirectory and its own response/inference backend.
 
 The shared lifecycle owns updates, losses, penalties, optimizers, full-state
@@ -63,8 +65,8 @@ to its original source and does not guide current runs.
 The default root package admits only its synthetic CPU fixture; it does not
 load pretrained Glimmer. The native package requires its exact model assets,
 BF16/NF4 numerical policy, source locks and explicit device/resource admission.
-For its continuous native response use `release-0.11.1` with `continuous`;
-no response projection, truncation or categorical reinterpretation is used.
+The native package uses `release-0.16.0` with the explicit `continuous` domain
+for its full 6,656-wide response.
 
 [Learning-rate controls](LEARNING-RATES.md) expose the exact saved tied options;
 omitted controls retain inherited defaults. Use one score: the equal-case mean
@@ -94,9 +96,8 @@ See [the separate Glimmer / Meta Glimmer scoped API](SCOPED.md) for one owner-in
 Install the shared merge package and this product in the same environment.
 
 ```bash
-python -m pip install 'particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging'
 python -m pip install '.[merge]'
 particle-slider-merge --model glimmer-modern --slider first.pt 1.25 --slider second.pt -0.75 --out combined.safetensors
 ```
 
-The result is one exact, independently routed adapter. Its outer strength scales the signed contributions together. Size grows with the source payloads. For the NF4 product, install native-candidate and use glimmer-native. With the original core 0.15.2 wheel, call `glimmer_modern_merge.merge.open_inference` or `glimmer_native_merge.merge.open_inference` with the same native request and options as for the first source.
+The result is one exact, independently routed adapter. Its outer strength scales the signed contributions together. Size grows with the source payloads. For the NF4 product, install native-candidate and use glimmer-native. Call `glimmer_modern_merge.merge.open_inference` or `glimmer_native_merge.merge.open_inference` with the first source's native request, options and originating runtime.

@@ -1,6 +1,8 @@
 # Native Glimmer NF4 candidate
 
-The current native candidate uses PyTorch 2.13.0+cu126. Earlier readiness and numerical receipts describe the previous wheel set. Check the new candidate on the target GPU before reusing performance, memory or model-output measurements.
+The current native candidate uses PyTorch 2.13.0+cu126 and stock Unified v17
+in ParticleGAN 0.16.0. Its native GPU update, exact resume and finished-text
+effect still need verification in this source cohort.
 
 This independent subproject prepares the actual pinned Muse-Glimmer-30B text
 tower for the shared response lifecycle. Its earlier mechanical update/resume and public RAW/OFF evidence remain available. The completed finished-text RAW32
@@ -12,10 +14,11 @@ score0. No unique rate/default change or extra confirmation is required.
 [RAW128 response-SSE measurement](https://github.com/HyperGAN/glimmer-particle-sliders/blob/fc2fcfc98d13db0a7f313a613459f2793c89a7a9/native-candidate/docs/pg095-native-nf4-128-measurement.json)
 remain historical diagnostics, not the finished-output selector.
 
-The root `glimmer_modern` PG0.11.1 v5 CPU fixture uses the same new shared base.
-Earlier packets require their original product commits and environments.
-The [archived locks](https://github.com/HyperGAN/glimmer-particle-sliders/blob/fc2fcfc98d13db0a7f313a613459f2793c89a7a9/compatibility/pre-pg095/README.md) retain those identities. The current package is0.2.0 with a fresh
-`glimmer-native6656-nf4-hg-hndl-engine-continuous-v2` protocol. Existing native mechanical receipts retain their original source scope.
+The root `glimmer_modern` package uses the same ParticleGAN release on a
+width-12 CPU fixture. The native candidate is version 0.3.0, with the
+`glimmer-native6656-nf4-hg-hndl-engine-continuous-v3` protocol. Use earlier
+packets with their original environments and
+[product revisions](https://github.com/HyperGAN/glimmer-particle-sliders/tree/fbc67492e6973300b458a78aaf9cb4dc62231de3).
 
 ## Exact candidate route
 
@@ -27,9 +30,9 @@ python -m pip install 'git+https://github.com/HyperGAN/glimmer-particle-sliders.
 ```
 
 This installs the distinct `glimmer-native` response/inference backend. Its
-core is `ec1161f5d74481be3540cb0dfa63d0e8f8b54e90` (core0.15.2), with the
-published `particlegan==0.11.1` dependency. The explicit
-`release-0.11.1` / `continuous` pair is mandatory for the6656-wide native response.
+core dependency is version 0.16.0 at the exact Git commit in
+[`pyproject.toml`](pyproject.toml). The explicit `release-0.16.0` /
+`continuous` pair is mandatory for the 6,656-wide native response.
 The automatic domain setting retains its width gates. The old PG801 source
 profile is not accepted as an alias, and old checkpoints cannot resume here.
 
@@ -37,8 +40,8 @@ Pinned loader dependencies are Transformers 5.22.1, bitsandbytes 0.50.2,
 Accelerate 1.15.0, safetensors 0.8.0, tokenizers 0.23.3,
 huggingface-hub 2.4.0 and NumPy 2.5.4. Runtime source locks cover their Python
 sources and the executed quantization/tokenizer/serialization binaries, plus
-selected Torch CUDA binaries. The exact installed core Git origin and all 577
-core source/data files are checked independently. Product source/data files
+selected Torch CUDA binaries. The exact installed core Git origin and its
+complete source and data inventory are checked independently. Product source/data files
 have their own closure. Imports shadowing those distributions are refused.
 
 ## CPU readiness
@@ -88,7 +91,7 @@ Native-only inference reconstructs the same verified base without training
 rows, a critic or a game. The loader/identity contract is implemented, but that
 native path has not been executed by the CPU tests.
 
-The qualified native path passed frozen host and unhooked OFF parity, full
+The previous ParticleGAN cohort passed frozen host and unhooked OFF parity, full
 native response, real updates, fresh-process exact resume and public RAW
 inference before rate selection. Logit comparisons
 must include this model's output multiplier and tanh softcap; its raw LM head
@@ -97,8 +100,8 @@ equal-case intended-effect ON−OFF mean in finished text; teacher-response erro
 is diagnostic. Reuse existing searches, RAW checkpoints, outputs and scores;
 do not add another confirmation or secondary tiebreak.
 The common optional `lr`, `d_lr_mult`, and
-`prior_lr_mult` preserve baseline G=.012, D=.018, bank=.03; these are inherited
-defaults, not adjusted or recommended native rates.
+`prior_lr_mult` override the stock recipe's default G rate of 0.014, D multiplier of 1.5
+and bank multiplier of 2.9. The prior NF4 rate results retain their earlier recipe.
 
 The native factory and validator require disabled model-weight EMA
 (`ema_decay=None` in the resolved SessionConfig). Keep it disabled for training, evaluation, selection, confirmation, exports and
@@ -117,7 +120,7 @@ inference identities are refused before reconstructing the model.
 The actual `from_pretrained` constructor runs in a scoped RNG context with
 declared loader seed 41, preserving the external CPU and only owned visible
 CUDA generator states on success or failure. It never seeds other GPUs.
-Actual PG0.11.1/domain/width admission precedes model or CUDA allocation.
+Actual ParticleGAN 0.16.0/domain/width admission precedes model or CUDA allocation.
 
 A separate [small CPU software check](docs/small-native-loader-readout-v1.json)
 used the actual upstream class with 31,232 random parameters: all 40 tensors

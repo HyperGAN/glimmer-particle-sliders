@@ -5,10 +5,11 @@ import hashlib,math
 import torch
 from torch import nn
 from particlegan import init as pg_init
+from particle_sliders.engine import PG_VERSION
 from . import PROFILE
 from .util import canonical,source_record
 
-INIT_SHA='3534ff23efa413cdf8b4125b91e0d30671d873b3e2958547d4e744b750454b9b'
+INIT_SHA='251dd041951c579a82bcaa5f8c83ba1e465e89abb99a939a153f753c314dddfc'
 SCHEMA='Glimmer-explicit-std1-R2bank-sqrt5-downQR-zeroUP-othersKEEP-v1'
 MARKER='_glimmer_scoped_initialization_receipt'
 
@@ -82,7 +83,7 @@ def initialize(slider,critic,construction,options,sources):
     if (not isinstance(construction,Construction)or construction.mode!='fresh'or not construction.cohort
             or construction.options_sha256!=hashlib.sha256(canonical(options).encode()).hexdigest()):
         raise ValueError('explicit fresh construction before optimizers required')
-    if metadata.version('particlegan')!='0.11.1'or source_record(pg_init.__file__)['sha256']!=INIT_SHA:
+    if metadata.version('particlegan')!=PG_VERSION or source_record(pg_init.__file__)['sha256']!=INIT_SHA:
         raise ValueError('exact public ParticleGAN initializer required')
     config=options['config'];rows=declarations(slider,critic,config['lane'])
     before=[tensor_sha(row['parameter'])for row in rows];ids=[id(row['parameter'])for row in rows]

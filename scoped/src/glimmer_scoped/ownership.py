@@ -28,22 +28,23 @@ def record_guard(dist,namespace,root,pins):
 
 def guard(lane):
     from particlegan import init as pg_init
+    from particle_sliders.engine import PG_VERSION
     from .policy import INIT_SHA
     if lane=='cpu-fixture':
         import glimmer_modern as original
         from glimmer_modern.provenance import verify_sources
-        name,version,pins='meta-glimmer-modern-response','0.2.0',MODERN
+        name,version,pins='meta-glimmer-modern-response','0.3.0',MODERN
     elif lane=='native-nf4':
         import glimmer_native as original
         from glimmer_native.provenance import verify_sources
-        name,version,pins='glimmer-native-response-candidate','0.2.0',NATIVE
+        name,version,pins='glimmer-native-response-candidate','0.3.0',NATIVE
     else:raise ValueError('explicit original lane required')
     record_guard(distribution(name,version),original.__name__,Path(original.__file__).absolute().parent,pins)
-    _,source=verify_sources()  # Original recursive core577; native also product14, unmodified.
-    if metadata.version('particlegan')!='0.11.1'or source_record(pg_init.__file__)['sha256']!=INIT_SHA:
+    _,source=verify_sources()  # Verify the owner package and its shared core closure.
+    if metadata.version('particlegan')!=PG_VERSION or source_record(pg_init.__file__)['sha256']!=INIT_SHA:
         raise RuntimeError('exact public ParticleGAN initializer required')
     own=Path(__file__).absolute().parent
-    record_guard(distribution('glimmer-explicit-scoped','0.1.0'),'glimmer_scoped',own,
+    record_guard(distribution('glimmer-explicit-scoped','0.2.0'),'glimmer_scoped',own,
         {p.name:source_record(p)for p in sorted(own.glob('*.py'))})
     return dict(lane=lane,original_distribution=name,original_version=version,original_source=source,
         original_core_and_native_recursive_guards=True,addon_genuine_RECORD=True)
