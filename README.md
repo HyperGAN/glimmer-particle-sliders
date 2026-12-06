@@ -1,8 +1,8 @@
 # Glimmer particle sliders
 
-## Train a text vibe with ParticleGAN 0.12.0
+## Train a text vibe with the Anima V2 recipe
 
-Describe the style in one phrase to train a slider for Muse Glimmer 30B. The native CUDA worker uses Anima's rank-eight routed attention branches, 128 × 4 particle bank, and stock ParticleGAN 0.12.0 EMPF update on frozen text responses. The default run qualifies at least 16 teaching contexts, trains for 32 updates on a 128-step optimizer schedule, and calibrates strength on finished replies. The trainer keeps distinct teaching tasks separate from ranking and confirmation. Export requires intact replies and positive measured gain on both panels, then token-for-token replay with the selected strength and schedule.
+Describe the style in one phrase to train a slider for Muse Glimmer 30B. The native CUDA worker fits rank-16, alpha-8 attention branches with a width-96 routed MLP and one shared 256 × 4 particle bank. On each matched continuation, a width-128 spectrally normalized critic compares the adapted and reference last-token responses against the same frozen neutral response. Training uses stock ParticleGAN 0.16.2 Unified v17, common noise σ = 0.15, response scale 1 and live RAW weights. The default run qualifies at least 16 teaching contexts, trains for 32 updates on a 128-step optimizer schedule, and calibrates strength on finished replies. The trainer keeps distinct teaching tasks separate from ranking and confirmation. Export requires intact replies and positive measured gain on both panels, then token-for-token replay with the selected strength and schedule.
 
 From this checkout, install the text runtime in its own environment. Set `CUDA_VISIBLE_DEVICES` to one GPU UUID, `NANOGPT_API_KEY` for the Jev reader during training, and `MODEL_SNAPSHOT` to the local snapshot directory ending in `a4e59da52a7bc87ae7251dd5545c0dd437c44b68`.
 
@@ -17,7 +17,7 @@ Omit `--adapter` to generate with the base model. The run directory contains the
 
 Once `fit-complete.json` exists, use `--resume-fit` with the original `--out`
 or `--fit-source PRIOR_RUN` with a new `--out` to finish qualification and
-publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/b71e407b709ee721b894dbe562d498f1c7bc63f3/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
+publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/5caa286f56930b87bf1c0388332eef9606ddfa19/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
@@ -25,7 +25,7 @@ In the earlier rhyme qualification on four held-out prompts, the selected consta
 
 **Calculated memory:** Native NF4 text-response training: **28 GiB GPU / 14 GiB host**, batch 2/128 tokens, checkpointed. Same Muse-Glimmer backbone as the other Glimmer interface. [Full memory ledger and limits](MEMORY.md). These are planning estimates, not measured peaks.
 
-The maintained response packages use shared core **0.16.0** and the stock
+The separate CPU fixture and native response study packages use shared core **0.16.0** and the stock
 **Unified v17** formulation in **ParticleGAN 0.16.0** for fresh training.
 The [previous CPU fixture and native response study](https://github.com/HyperGAN/glimmer-particle-sliders/tree/fbc67492e6973300b458a78aaf9cb4dc62231de3)
 used shared core 0.15.2 and ParticleGAN 0.11.1. Load their checkpoints with
