@@ -17,7 +17,7 @@ Omit `--adapter` to generate with the base model. The run directory contains the
 
 Once `fit-complete.json` exists, use `--resume-fit` with the original `--out`
 or `--fit-source PRIOR_RUN` with a new `--out` to finish qualification and
-publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/a0a2685b759feb70ef99c633d9e1cb7b97da4c60/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
+publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/5657982f23d259a08ce872a9c667e8d835e589a6/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
