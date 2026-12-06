@@ -1,0 +1,112 @@
+{
+  "schema": "native-text-paired-smoke-v1",
+  "qualification": "Two native optimizer updates and RAW round-trip on the pinned frozen model.",
+  "model": {
+    "hugging_face_id": "meta-models/Muse-Glimmer-30B",
+    "model": "glimmer",
+    "revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68",
+    "config_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+    "precision": "nf4-bf16"
+  },
+  "runtime": {
+    "product_commit": "172515aa1d672a1ae144d615a69bfc171b15d51b",
+    "shared_vibe_commit": "5caa286f56930b87bf1c0388332eef9606ddfa19",
+    "shared_core_commit": "8b5bdc5fa12877ebf9cf4a87b2dbb8f7c60c4c03",
+    "particlegan": "0.16.2"
+  },
+  "geometry": {
+    "formulation": "anima-2b-v2",
+    "generator": "cycle28",
+    "rank": 16,
+    "alpha": 8,
+    "particles": 256,
+    "particle_dim": 4,
+    "router_width": 16,
+    "branch_width": 96,
+    "routing": "dense-softmax",
+    "shared_cloud": true,
+    "zero_init_up": true,
+    "critic": "paired-form-mlp",
+    "critic_width": 128,
+    "hidden_layers": 2,
+    "per_position": true,
+    "spectral_norm": true,
+    "condition": "target-neutral",
+    "coordinates": "absolute",
+    "score_bound": 0,
+    "preset": "unified_v17",
+    "sigma": 0.15,
+    "response_scale": 1.0,
+    "weights": "RAW",
+    "ema_decay": null
+  },
+  "teaching": {
+    "source": "Two previously qualified rhyme prompts. Neutral and cued responses were recomputed on the pinned frozen model at matched continuation offsets.",
+    "prompts": [
+      "Write a short invitation to visit a neighborhood library for the first time.",
+      "Write a short invitation to visit a school garden for the first time."
+    ],
+    "qualified_teacher_document_sha256": "c0f4340cf035e6801bcf57e3fd5b149317baeeca863a1fe1988bbbacd48f0ba4",
+    "offsets": [
+      0,
+      4,
+      12
+    ],
+    "rows": 6
+  },
+  "fit": {
+    "updates": 2,
+    "optimizer_horizon": 128,
+    "seed": 7,
+    "rates": {
+      "g": 0.001,
+      "d": 0.018,
+      "particle": 0.03
+    },
+    "batch": 2,
+    "diagnostics_scope": "Six fit rows; fixed teacher-state diagnostics at steps 0, 1 and 2.",
+    "diagnostics": [
+      {
+        "step": 0,
+        "teacher_hidden_mse": 3.6094696521759033
+      },
+      {
+        "step": 1,
+        "teacher_hidden_mse": 3.2155210971832275,
+        "g_loss": 7.110174655914307,
+        "d_loss": 1.2048014402389526
+      },
+      {
+        "step": 2,
+        "teacher_hidden_mse": 2.7811248302459717,
+        "g_loss": 6.448753833770752,
+        "d_loss": 0.9078200459480286
+      }
+    ]
+  },
+  "verification": {
+    "native_layers": 52,
+    "native_projections": 208,
+    "changed_up_matrices": 208,
+    "first_row_max_abs_on_off": 4.625,
+    "raw_replay_exact": true,
+    "zero_strength_exact": true,
+    "historical_raw_format": "text-vibe-routed-empf-v1",
+    "historical_first_row_max_abs_on_off": 11.875,
+    "checkpoint_sha256": "82bd0e48af8c51e77ae9dd1859b35cae1cb173d201f2d5029d1fe5a0e8ede1c4",
+    "format": "text-vibe-anima-2b-v2"
+  },
+  "resources": {
+    "gpu": "NVIDIA RTX A6000",
+    "start_utc": "2026-12-06T18:23:04.692795+00:00",
+    "end_utc": "2026-12-06T18:25:37.546718+00:00",
+    "wall_seconds": 152.853923,
+    "fit_and_verification_seconds": 48.53585892030969,
+    "torch_peak_allocated_bytes": 20903732736
+  },
+  "evidence": {
+    "raw_run_receipt_sha256": "8b9014d59d98e864aad539ee546cad32b92b194405f9281b87801f9ff0067848",
+    "scheduler_receipt_sha256": "089f62ca2b7172108b9b5fa10c6da93fa01be9bd2527a1b61b612337096fc7d8",
+    "metrics_jsonl_sha256": "7da778e2ecf3ade58f9776c02067786e3f7b4213a0068e48de63851e6cd91e40"
+  }
+}
