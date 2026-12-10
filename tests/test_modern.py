@@ -39,18 +39,18 @@ def config(tmp_path):
     return cpu_config(path)
 
 
-def test_installed_identity_and_dependency_split():
+def test_installed_identity_and_dependency_split(installed_product_root):
     import glimmer_modern
     import particle_sliders.engine as game
-    assert 'site-packages' in str(Path(glimmer_modern.__file__))
+    assert Path(glimmer_modern.__file__).resolve().parent == installed_product_root
     assert 'site-packages' in inspect.getsourcefile(game.ConditionalParticleGAN)
-    assert importlib.metadata.version('particlegan') == '0.16.0'
+    assert importlib.metadata.version('particlegan') == '0.17.0'
     assert importlib.metadata.version('hndl') == '0.10.0'
     assert 'glimmer_slider.upstream' not in sys.modules
     assert 'glimmer_slider.training' not in sys.modules
     from glimmer_modern.provenance import verify_sources
     _, identity = verify_sources()
-    assert identity['core_commit'] == '317e0c1c1a234db5d440ab3fad97f50b62e0a04b'
+    assert identity['core_commit'] == '0f72a7fdb1364dacead7807a03224cee807d760d'
     assert identity['hypergan_commit'] == '5f368a3770cf5bdae0448995c9f76e29af8049f7'
 
 

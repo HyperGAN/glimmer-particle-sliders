@@ -38,7 +38,7 @@ def verified_builder():
     if (expected['schema'], expected['profile'], expected['hndl_version'],
             expected['hypergan_commit'], expected['particlegan_version']) != (
             'particle-sliders-hypergan-hndl-profile-v2', PROFILE, '0.10.0',
-            '5f368a3770cf5bdae0448995c9f76e29af8049f7', '0.16.0'):
+            '5f368a3770cf5bdae0448995c9f76e29af8049f7', '0.17.0'):
         raise ValueError('Fibo HNDL profile manifest contradicts the binding')
     if version('particlegan') != expected['particlegan_version']:
         raise ValueError('Fibo HNDL requires the ParticleGAN version from its profile manifest')
