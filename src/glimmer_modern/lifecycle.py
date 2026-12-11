@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from particlegan.recipes import DEFAULT_RECIPE
+DEFAULT_RECIPE = "unified_v17"  # the trained recipe; ParticleGAN 0.17.0 moved its own default to unified_v19
 
 from particle_sliders.inference import InferenceBackend, InferenceBinding, native_identity
 from particle_sliders.lifecycle import Binding, EvaluationRows, SessionConfig

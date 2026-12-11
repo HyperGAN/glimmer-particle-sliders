@@ -12,10 +12,10 @@ def provenance():
     return json.loads((Path(__file__).resolve().parents[1]/'docs/extraction-provenance.json').read_text())
 
 
-def test_installed_runtime_files_retain_exact_reviewed_source_bytes():
+def test_installed_runtime_files_retain_exact_reviewed_source_bytes(installed_product_root):
     root=Path(glimmer_modern.__file__).resolve().parent
     manifest=json.loads((root/'source-lock.json').read_text())
-    assert 'site-packages' in str(root)
+    assert root==installed_product_root
     for name, expected in manifest['product_sources'].items():
         assert hashlib.sha256((root/name).read_bytes()).hexdigest()==expected
     for record in provenance()['extracted_files']:
@@ -37,7 +37,7 @@ def test_source_lock_relocation_and_cleared_core_pin():
     from glimmer_modern.provenance import verify_sources
     from glimmer_modern import PROTOCOL, INITIALIZATION_POLICY
     _,identity=verify_sources()
-    assert identity['core_commit']=='317e0c1c1a234db5d440ab3fad97f50b62e0a04b'
+    assert identity['core_commit']=='0f72a7fdb1364dacead7807a03224cee807d760d'
     assert PROTOCOL=='glimmer-modern-final-hidden-hg-hndl-engine-v6-cpu'
     assert INITIALIZATION_POLICY=='cpu-sha256-component-streams-v1'
 
