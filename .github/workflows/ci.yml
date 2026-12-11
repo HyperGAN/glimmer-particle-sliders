@@ -16,7 +16,7 @@ jobs:
         include:
           - {suite: ".", extras: "test"}
           - {suite: "native-candidate", extras: "test"}
-          - {suite: "scoped", extras: "", packages: ".."}
+          - {suite: "scoped", extras: "", packages: "..", editable: "false"}
           - {suite: "vibe", extras: ""}
     uses: HyperGAN/particle-sliders/.github/workflows/product-suite.yml@main
     with:
@@ -24,3 +24,5 @@ jobs:
       extras: ${{ matrix.extras }}
       packages: ${{ matrix.packages }}
       python: ${{ matrix.python }}
+      editable: ${{ matrix.editable }}
+      system-packages: ${{ matrix.system-packages }}
