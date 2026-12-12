@@ -1,5 +1,5 @@
 {
-  "core_commit": "e61aea24da8bbc427b04c779f0d628afd45303ed",
+  "core_commit": "9700a8efb031fb0f52380578ab9a4ec8e9c1393a",
   "core_repository": "https://github.com/HyperGAN/particle-sliders.git",
   "core_sources": {
     "concept_slider_core/__init__.py": "f56095b07df19a43819d4a5e37ead17cac73899f93db3e23cd832cf757edad5c",
@@ -38,7 +38,7 @@
     "particle_sliders/execution/merge.py": "15409b32f2375549a216ed9a2e6fa8aa328035d930c5ebb636813ae7f651573c",
     "particle_sliders/execution/merge_probe.py": "8210f533342f89c0db62adda8c5e300763ad8f0240b77f196538a5158d3cbf0a",
     "particle_sliders/execution/process_identity.py": "90a7a2e7c8df9102bfcb00ebbd6c0b1079d9ea9b0f6378aceca627a2f9d5a733",
-    "particle_sliders/execution/reporting.py": "c7766d075ab547ed897603189ffd77f6faf751245aeb33b9dfb030d62ba22908",
+    "particle_sliders/execution/reporting.py": "fc18376c2612df8cafb0f0e6092103d1004051bc4d42c954e10d03613170c377",
     "particle_sliders/execution/request.py": "aec5d67f726f032da7cd08182f74e2262bf971f84d7c3a63ba1e9c7d05d35ae0",
     "particle_sliders/execution/session_worker.py": "70d9c7767f75227cf4e475af81fa2884be6afcff510254e96a95dd093b5cdc7f",
     "particle_sliders/field_critic.py": "4fbff8f1a01497f43c4b50b116a69bde5b01a6aeff6bb63d4e0c9418e69f39d1",
@@ -97,8 +97,8 @@
     "assets.py": "93f48bc084422d80a9d5bf16efd6ccff587b04b4aac8d6d971098c8a17daf37d",
     "contract.py": "77071210b655d8c725564d1c84cea9d312c375666faa61c76697be7f704a01ec",
     "fibo_critic.hndl": "31f95ccf2178363d7a027597a00694c571c9d69a170151fcbe36e05326ac4707",
-    "fibo_hndl.py": "a83cc61469ea3d103dd72d96117b8709a7cd139f2f344919ebcd32c84739da1c",
-    "fibo_hndl_010_sources.json": "be319c01e9805aaf8f2cd9cf1d6860a4b7118f80f3e6b0ad9330b751bf7e3547",
+    "fibo_hndl.py": "d27719db73d598940e6b661abcd645ee2f78162615da0db79435d00c90557013",
+    "fibo_hndl_010_sources.json": "85ac4369d8758cdb015a1b6828221304e72d73a50f2f89e367d24605fc262f48",
     "fibo_projection.hndl": "b5efac1cfb0c597e5d6e0839af6077ff36dec916901bfa254be78db9f691c086",
     "learning_rates.py": "7f6ad71e970fc4e9cf9bdce078be3268c6af4ff8e818073e21b8279489c2b307",
     "lifecycle.py": "546d1425d5937399551eb5de0d8a5458a0d9642b0173caa57bc8aaf39111eab3",

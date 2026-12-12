@@ -50,8 +50,8 @@ def test_installed_identity_and_dependency_split(installed_product_root):
     assert 'glimmer_slider.training' not in sys.modules
     from glimmer_modern.provenance import verify_sources
     _, identity = verify_sources()
-    assert identity['core_commit'] == 'e61aea24da8bbc427b04c779f0d628afd45303ed'
-    assert identity['hypergan_commit'] == '47bddd1bc639cdd84f25c035a70e336f0608bfa3'
+    assert identity['core_commit'] == '9700a8efb031fb0f52380578ab9a4ec8e9c1393a'
+    assert identity['hypergan_commit'] == 'ea6e227fbe63b26b0129390d2589ea6ab1316ee7'
 
 
 @pytest.mark.parametrize('output_width', [4, 12])
