@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "glimmer-explicit-scoped"
 version = "0.2.0"
-description = "Explicit cached fresh Unified v17 opt-in shared by two Glimmer interfaces"
+description = "Explicit cached fresh Unified v20 opt-in shared by two Glimmer interfaces"
 requires-python = ">=3.12,<3.13"
-dependencies = ["particlegan==0.17.0", "torch>=2.13,<3"]
+dependencies = ["particlegan==0.18.0", "torch>=2.13,<3"]
 
 [project.optional-dependencies]
 cpu = ["meta-glimmer-modern-response==0.3.0"]

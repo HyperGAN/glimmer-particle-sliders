@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
 import hashlib,math,torch
-DEFAULT_RECIPE = "unified_v17"  # the trained recipe; ParticleGAN 0.17.0 moved its own default to unified_v19
+DEFAULT_RECIPE = "unified_v20"
 from particle_sliders.engine import ConditionalParticleGAN, PG_SOURCE_PROFILE, PG_VERSION
 from . import PROFILE,ownership,policy
 from .cache import load_cache,to_device

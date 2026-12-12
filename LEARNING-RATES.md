@@ -61,8 +61,8 @@ constructs a configuration; use existing saved RAW32 artifacts rather than
 retraining them. Exact continuation needs the original complete source/data/
 SessionConfig; changing a rate or this documentation does not rebind a checkpoint.
 The measured cohort used a default G rate of 0.012, D multiplier of 1.5 and
-bank multiplier of 2.5. Fresh ParticleGAN 0.16.0 training uses the stock
-Unified v17 defaults unless the caller supplies rates. New sessions require
+bank multiplier of 2.5. Fresh ParticleGAN 0.18.0 training uses the stock
+Unified v20 defaults unless the caller supplies rates. New sessions require
 `ema_decay=None` and RAW weights.
 
 The root width12 FP32 CPU fixture is a separate software route; native6656

@@ -1,7 +1,7 @@
 # Native Glimmer NF4 candidate
 
-The current native candidate uses PyTorch 2.13.0+cu126 and stock Unified v17
-in ParticleGAN 0.16.0. Its native GPU update, exact resume and finished-text
+The current native candidate uses PyTorch 2.13.0+cu126 and stock Unified v20
+in ParticleGAN 0.18.0. Its native GPU update, exact resume and finished-text
 effect still need verification in this source cohort.
 
 This independent subproject prepares the actual pinned Muse-Glimmer-30B text
@@ -30,8 +30,8 @@ python -m pip install 'git+https://github.com/HyperGAN/glimmer-particle-sliders.
 ```
 
 This installs the distinct `glimmer-native` response/inference backend. Its
-core dependency is version 0.16.0 at the exact Git commit in
-[`pyproject.toml`](pyproject.toml). The explicit `release-0.16.0` /
+core dependency is version 0.18.0 at the exact Git commit in
+[`pyproject.toml`](pyproject.toml). The explicit `release-0.18.0` /
 `continuous` pair is mandatory for the 6,656-wide native response.
 The automatic domain setting retains its width gates. The old PG801 source
 profile is not accepted as an alias, and old checkpoints cannot resume here.
@@ -120,7 +120,7 @@ inference identities are refused before reconstructing the model.
 The actual `from_pretrained` constructor runs in a scoped RNG context with
 declared loader seed 41, preserving the external CPU and only owned visible
 CUDA generator states on success or failure. It never seeds other GPUs.
-Actual ParticleGAN 0.16.0/domain/width admission precedes model or CUDA allocation.
+Actual ParticleGAN 0.18.0/domain/width admission precedes model or CUDA allocation.
 
 A separate [small CPU software check](docs/small-native-loader-readout-v1.json)
 used the actual upstream class with 31,232 random parameters: all 40 tensors
