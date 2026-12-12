@@ -1,7 +1,7 @@
 # Memory requirements
 
 The estimates below cover the earlier ParticleGAN 0.11.1 native cohort. Unified
-v17 memory usage on the current native runtime awaits a GPU measurement.
+v20 memory usage on the current native runtime awaits a GPU measurement.
 
 | Operation/profile | GPU count | Calculated VRAM per GPU (GiB) | Calculated host RAM (GiB) | Input limits / precision |
 |---|---:|---:|---:|---|

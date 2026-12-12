@@ -1,10 +1,10 @@
 # Shared Glimmer and Meta Glimmer explicit scoped API
 
-One separate `glimmer_scoped` addon serves the `glimmer` and `meta-glimmer` interfaces. It uses the existing standalone Glimmer owners and does not duplicate either model or edit the recursively guarded native namespace. The addon uses the maintained CPU and native owner packages with the stock Unified v17 formulation. The existing [standalone LR ties](LEARNING-RATES.md) and separate Meta LR evidence retain their original scope and values; this initialization profile supplies no new LR selection.
+One separate `glimmer_scoped` addon serves the `glimmer` and `meta-glimmer` interfaces. It uses the existing standalone Glimmer owners and does not duplicate either model or edit the recursively guarded native namespace. The addon uses the maintained CPU and native owner packages with the stock Unified v20 formulation. The existing [standalone LR ties](LEARNING-RATES.md) and separate Meta LR evidence retain their original scope and values; this initialization profile supplies no new LR selection.
 
 ## Installation and boundaries
 
-Use Python 3.12 with the installed owners, the exact core 0.16.0 Git source, and ParticleGAN 0.16.0. The CPU owner is `meta-glimmer-modern-response==0.3.0`. The native owner is `glimmer-native-response-candidate==0.3.0` in `native-candidate/`. From the repository root, after preparing the appropriate owner environment:
+Use Python 3.12 with the installed owners, the exact core 0.18.0 Git source, and ParticleGAN 0.18.0. The CPU owner is `meta-glimmer-modern-response==0.3.0`. The native owner is `glimmer-native-response-candidate==0.3.0` in `native-candidate/`. From the repository root, after preparing the appropriate owner environment:
 
 ```sh
 python -m pip install --no-deps ./scoped
@@ -59,7 +59,7 @@ Configuration requires `interface`, `lane`, `conditioning`, `model_identity`, `w
 
 ## Initialization and state
 
-Fresh is an explicit new cohort selected before components. The same original down Parameters receive public ParticleGAN 0.16.0 QR at the declared `kaiming_uniform_(a=sqrt(5))` variance `1/(3*fan_in)`. The same 128×4 bank receives R2Normal(0,1) low-discrepancy Gaussian quantiles, not matrix QR. Rank8/alpha8, zero-UP, router/bridge and critic constructor laws remain unchanged. A durable receipt is written before optimizer construction. No base weight or original Parameter identity is replaced.
+Fresh is an explicit new cohort selected before components. The same original down Parameters receive public ParticleGAN 0.18.0 QR at the declared `kaiming_uniform_(a=sqrt(5))` variance `1/(3*fan_in)`. The same 128×4 bank receives R2Normal(0,1) low-discrepancy Gaussian quantiles, not matrix QR. Rank8/alpha8, zero-UP, router/bridge and critic constructor laws remain unchanged. A durable receipt is written before optimizer construction. No base weight or original Parameter identity is replaced.
 
 Strict FULL restore binds the exact new source/configuration/interface/lane/cache/cohort and restores network, bank, critic, optimizer histories, cursors and RNG, without fresh initialization or replayed work. RAW skips cache, critic/game/optimizers and fresh initialization; the receiving caller must state the matching role and lane. Use older FULL and RAW packets with their original product releases. Use `ema_decay=None`; exports and inference use raw weights, with scalar optimizer statistics unchanged.
 

@@ -44,14 +44,14 @@ def test_installed_identity_and_dependency_split(installed_product_root):
     import particle_sliders.engine as game
     assert Path(glimmer_modern.__file__).resolve().parent == installed_product_root
     assert 'site-packages' in inspect.getsourcefile(game.ConditionalParticleGAN)
-    assert importlib.metadata.version('particlegan') == '0.17.0'
+    assert importlib.metadata.version('particlegan') == '0.18.0'
     assert importlib.metadata.version('hndl') == '0.10.0'
     assert 'glimmer_slider.upstream' not in sys.modules
     assert 'glimmer_slider.training' not in sys.modules
     from glimmer_modern.provenance import verify_sources
     _, identity = verify_sources()
-    assert identity['core_commit'] == 'd19d573645001a4bdffebe933d79911319965d21'
-    assert identity['hypergan_commit'] == '5f368a3770cf5bdae0448995c9f76e29af8049f7'
+    assert identity['core_commit'] == 'e61aea24da8bbc427b04c779f0d628afd45303ed'
+    assert identity['hypergan_commit'] == '47bddd1bc639cdd84f25c035a70e336f0608bfa3'
 
 
 @pytest.mark.parametrize('output_width', [4, 12])
@@ -127,7 +127,7 @@ def test_cpu_config_defaults_to_raw_without_ema(config,tmp_path):
     with open_response(config) as run:
         from particlegan import get_recipe
 
-        assert run.game.recipe == get_recipe("unified_v17", batch_size=2,
+        assert run.game.recipe == get_recipe("unified_v20", batch_size=2,
             num_particles=128, z_dim=4, total_steps=config.options["steps"])
         assert run.ema.decay is None and run.ema.values is None
         run.step()
