@@ -15,4 +15,4 @@ dependencies = [
 glimmer-vibe = "glimmer_vibe:main"
 
 [tool.setuptools]
-py-modules = ["glimmer_vibe"]
+py-modules = ["glimmer_vibe", "glimmer_first_token"]
