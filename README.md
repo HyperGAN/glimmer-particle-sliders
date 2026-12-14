@@ -24,7 +24,7 @@ publication from the saved RAW. [Shared training implementation](https://github.
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
 A [short Modal measurement and opt-in first-token example](MEMORY.md#short-joint2-fit-and-generation-on-modal)
-cover training, saving and eight paired replies on an A10 with one CPU core
+cover training, saving and eight paired replies on an A10 with a 0.5 CPU request
 and 3.5 GiB of host RAM. The formatting example uses a raw strength and a fresh
 neutral cache after the first token.
 

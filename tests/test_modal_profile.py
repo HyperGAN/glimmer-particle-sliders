@@ -27,7 +27,7 @@ def test_paired_text_measurement(model):
     assert not set(panel["train"]).intersection(panel["held"])
     assert job["formulation"] == "particle-joint2-r16-v1"
     assert job["batch_size"] == 2
-    assert box == {"gpu": "A10", "cpu": 1, "memory": 3584}
+    assert box == {"gpu": "A10", "cpu": 0.5, "memory": 3584}
     assert measured["schema"] == "particle-slider-paired-measurement-v1"
     assert measured["profile_sha256"] == digest(dict(model=model, box=box, workload=job))
     assert len(bytes.fromhex(measured["adapter_sha256"])) == 32
@@ -37,7 +37,7 @@ def test_paired_text_measurement(model):
     )
     assert 0 < measured["app_usd"] < 1
     assert measured["backprop_timer"] == "optimizer"
-    assert measured["worker_hour_usd"] == 1.0653
+    assert measured["worker_hour_usd"] == 1.04165
     replay = job["sampling"]
     assert len(panel["held"]) == replay["pairs"] == 8
     assert replay["adapter"] == "particle" and replay["strength"] == 2.0
@@ -63,3 +63,32 @@ def test_paired_text_measurement(model):
     usd = (measured["backprop_seconds"] + replay_s) * measured["worker_hour_usd"] / 3600
     assert abs(usd - evidence["fit_replay_worker_usd"]) < .000001
     assert 0 < usd <= measured["app_usd"]
+
+
+def test_repeated_allocation():
+    from decimal import Decimal
+
+    saved = json.loads((ROOT / "docs/modal-repeats.json").read_text())
+    model = saved["model"]
+    primary = json.loads((ROOT / "docs/modal-boxes.json").read_text())["profiles"][model]
+    assert digest(saved) == "1f7fde47cf0dfdfa39efb6740b3d66ba33caeb5583589d42990f02d796111d39"
+    assert len(saved["runs"]) == 5
+    assert sum(r["record"] == primary for r in saved["runs"]) == 1
+    reference = set()
+    counts = {1: 0, 0.5: 0}
+    for item in saved["runs"]:
+        r = item["record"]
+        box, m, w = r["box"], r["measurement"], r["workload"]
+        assert w == primary["workload"]
+        assert m["profile_sha256"] == digest(dict(model=model, box=box, workload=w))
+        assert sum(map(Decimal, item["app_resources"].values())) == Decimal(str(m["app_usd"]))
+        seconds = sum(m["phases"][k]["seconds"] for k in ("attached", "control"))
+        assert seconds == pytest.approx(r["evidence"]["replay_s"], abs=.001)
+        if box["memory"] == 3584:
+            counts[box["cpu"]] += 1
+            reference.add((m["adapter_sha256"], item["draws_sha256"]))
+        else:
+            assert box["memory"] == 3072
+            assert m["adapter_sha256"] != primary["measurement"]["adapter_sha256"]
+    assert len(reference) == 1
+    assert counts == {1: 2, 0.5: 2}
