@@ -2,7 +2,7 @@
 
 ## Short Joint2 fit and generation on Modal
 
-A 2026-12-14 run completed on **one A10, one physical CPU core and 3584 MiB
+A 2026-12-14 run completed on **one A10, 0.5 physical CPU core and 3584 MiB
 of host RAM** with equal requests and limits. This is the smallest box
 that reproduced the reference artifact and output tokens twice for the [exact job](docs/modal-boxes.json). The run used a cached image,
 NF4 weights, BF16 compute, 208 targets, a rank-16 Joint2 fit with batch two
@@ -12,23 +12,29 @@ and full training schedules.
 
 | Stage | Elapsed | Peak device memory |
 | --- | ---: | ---: |
-| Setup and saving | 56.44 s | 19722 MiB |
-| Teachers, fit and probes | 170.91 s | 19722 MiB |
-| Strength zero and one unloaded check | 19.69 s | 19286 MiB |
-| Loading the saved adapter and active replies | 12.82 s | 19286 MiB |
+| Setup and saving | 59.40 s | 19721 MiB |
+| Teachers, fit and probes | 168.46 s | 19721 MiB |
+| Strength zero and one unloaded check | 19.14 s | 19285 MiB |
+| Loading the saved adapter and active replies | 12.49 s | 19285 MiB |
 
-The whole app cost **$0.07861** before credits. It includes both sides of
-eight held-out pairs at up to 28 tokens each. The 32 optimizer updates took
-155.70 seconds within the fit. Total worker time was 262.99 seconds including
-bookkeeping. The first update finished 76.62 seconds from GPU submission and
-79.45 seconds from the warm launcher. An earlier cold image preparation took
-316.7 seconds before GPU submission. The app charge excludes earlier trials.
+The whole app cost **$0.07833** before credits. That includes 153.32 s of
+optimizer updates and 31.63 s of replay, with controls and generation from
+the saved adapter. The worker ran for 262.34 s. The first update finished
+74.82 s from submission and 76.41 s from app setup with a cached image.
+An earlier cold image preparation took 316.7 s before GPU submission.
 
-A second 3.5 GiB worker returned the same saved bytes and all eight pairs
-at $0.07981. Its first update took 107.00 seconds from submission, including
-32.48 seconds before the worker started. One 3 GiB run completed and passed
-the formatting check, but the first update took 144.08 seconds, its outputs
-differed and it cost $0.11500. This is why the reference still uses 3.5 GiB.
+[Five measured calls](docs/modal-repeats.json) compare this workload.
+Two 0.5-core and two one-core calls at 3.5 GiB produced identical adapter
+bytes and token IDs on both sides of all eight pairs. The second half-core
+call took 92.57 s to the first update and cost $0.07932. The one-core
+calls took 76.62 and 107.00 s and cost $0.07861 and $0.07981. Dispatch
+delays varied from 3 to 32 s. The fractional request saves little on the
+bill. The $0.003398 CPU line on the selected call corresponds to about
+259 core-seconds at the recorded rate of $0.0473 per core-hour.
+
+A separate one-core run at 3 GiB met the formatting threshold but produced
+different bytes and tokens. It took 144.08 s to the first update and cost
+$0.11500. Use 3.5 GiB to reproduce the reference job.
 
 ### First-token steering for a list
 
@@ -129,7 +135,7 @@ are already included in the app charge.
 
 | Profile | GPU, host GiB | App setup + time to first update | Fit USD | Replay USD | App USD |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `glimmer-30b` | A10, 3.5 | 79.454 s | 0.04607 | 0.00962 | 0.07861 |
+| `glimmer-30b` | A10, 3.5 | 76.411 s | 0.04436 | 0.00915 | 0.07833 |
 
 Fit covers the timed optimizer updates.
 Replay includes matched controls and generation with the saved particle adapter.
