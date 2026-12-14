@@ -113,3 +113,19 @@ Source facts (read as text; no model execution):
 - ParticleGAN 0.11.1 release `d5dec2fe005305082acf382f0939a4bdb51c7131`, `recipes.py:bispf_optimized`, `optim/dualnorm.py`, `optim/direction_blend.py` and `optim/constraint_geometry.py`; shared core `routed_projection.py`, `reference.py:RoutedMLP`, `audio.py:AudioResponseCritic`. These optimizer formulas are shared dependencies, not a new optimizer implementation.
 
 Calculated 2026-11-14. Counts, live runtime qualification and memory requirements are separate facts.
+
+## Worker cost through saved slider replay
+
+The 14 December 2026 measurements use the actual app charge for the complete job.
+The fit and replay estimates use the recorded GPU, CPU and RAM cost per hour,
+multiplied by the interval in seconds and divided by 3,600. Both estimates
+are already included in the app charge.
+
+| Profile | GPU, host GiB | App setup + time to first update | Fit USD | Replay USD | App USD |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `glimmer-30b` | A10, 6 | 81.011 s | 0.04958 | 0.00998 | 0.08345 |
+
+Fit covers the timed optimizer updates.
+Replay includes matched controls and generation with the saved particle adapter.
+The startup column includes this app’s setup. Any separate weight preparation
+job has its own duration and cost.
