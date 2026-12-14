@@ -1,5 +1,64 @@
 # Memory requirements
 
+## Short Joint2 fit and generation on Modal
+
+A 2026-12-14 run completed on **one A10, one physical CPU core and 6144 MiB
+of host RAM** with equal requests and limits. This was the smallest tested
+box for the [exact job](docs/modal-boxes.json). The run used a cached image,
+NF4 weights, BF16 compute, 208 targets, a rank-16 Joint2 fit with batch two
+and 32 updates. The longest teacher input used 87 of 128 tokens. These
+measurements cover this panel only. Recheck longer prompts, other batch sizes
+and full training schedules.
+
+| Stage | Elapsed | Peak device memory |
+| --- | ---: | ---: |
+| Setup and saving | 57.38 s | 19723 MiB |
+| Teachers, fit and probes | 180.51 s | 19723 MiB |
+| Strength zero and one unloaded check | 20.08 s | 19287 MiB |
+| Loading the saved adapter and active replies | 13.02 s | 19287 MiB |
+
+The whole app cost **$0.08345** before credits. It includes both sides of
+eight held-out pairs at up to 28 tokens each. The 32 optimizer updates took
+164.47 seconds within the fit. Total worker time was 274.12 seconds including
+bookkeeping. The first update finished 78.08 seconds from GPU submission and
+81.01 seconds from the warm launcher. An earlier cold image preparation took
+316.7 seconds before GPU submission. The app charge excludes earlier trials.
+
+### First-token steering for a list
+
+For the [three-item task](docs/modal-prompts.json), constant strength 2.0
+produced leading dashes but damaged the replies. The optional sampler applies
+the saved adapter at strength 2.0 to choose the first token, then rebuilds the
+cache from the prompt and that token at strength zero. It supplies no fixed
+prefix. Reusing the initially steered cache can change later tokens even after
+the scale returns to zero.
+
+With the Vibe wheel installed and a matching, trusted RAW export available,
+use the same sampler for both sides of a comparison.
+
+```python
+from pathlib import Path
+from glimmer_first_token import reply
+from particle_sliders_vibe.text_model import TextModel
+
+host = TextModel.load("glimmer", Path("snapshot"))
+host.load_adapter("replay", Path("trained.safetensors"), calibrated=False)
+for strength in (0.0, 2.0):
+    answer = reply(host, "Name three oceans.", key="replay", strength=strength)
+    print(answer["text"])
+```
+
+Seven out of eight active replies contained exactly three nonempty hyphen
+bullets, compared with zero out of eight controls. Six of seven new prompts
+passed. The ocean prompt repeated a prior comparison. The capitals reply
+listed three correct cities but started with a bare dash followed by starred
+bullets, so it failed. Some item choices changed too. The unloaded ocean
+reply and the zero-strength reply matched token for token. A second training
+run with the same seed reproduced the adapter hash. This narrow formatting
+result leaves other tasks and seeds open. The default CLI is unchanged.
+
+## Earlier calculated budgets
+
 The estimates below cover the earlier ParticleGAN 0.11.1 native cohort. Unified
 v20 memory usage on the current native runtime awaits a GPU measurement.
 

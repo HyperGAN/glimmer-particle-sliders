@@ -23,6 +23,11 @@ publication from the saved RAW. [Shared training implementation](https://github.
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
+A [short Modal measurement and opt-in first-token example](MEMORY.md#short-joint2-fit-and-generation-on-modal)
+cover training, saving and eight paired replies on an A10 with one CPU core
+and 6 GiB of host RAM. The formatting example uses a raw strength and a fresh
+neutral cache after the first token.
+
 ## Shared response packages and prior studies
 
 **Calculated memory:** Native NF4 text-response training: **28 GiB GPU / 14 GiB host**, batch 2/128 tokens, checkpointed. Same Muse-Glimmer backbone as the other Glimmer interface. [Full memory ledger and limits](MEMORY.md). These are planning estimates, not measured peaks.

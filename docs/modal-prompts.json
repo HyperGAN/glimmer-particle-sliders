@@ -1,0 +1,21 @@
+{
+  "glimmer-30b": {
+    "train": [
+      "Name three types of trees.",
+      "List three vegetables.",
+      "Give three examples of colors.",
+      "Name three farm animals."
+    ],
+    "cue": "Use a Markdown list. Start every line with a single hyphen followed by a space. No heading or introduction.",
+    "held": [
+      "Name three oceans.",
+      "Name three planets in the solar system.",
+      "List three programming languages.",
+      "Name three sports played with a ball.",
+      "Name three metals.",
+      "List three countries in South America.",
+      "Name three capital cities in Europe.",
+      "List three common types of bread."
+    ]
+  }
+}
