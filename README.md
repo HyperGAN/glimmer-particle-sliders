@@ -25,7 +25,7 @@ In the earlier rhyme qualification on four held-out prompts, the selected consta
 
 A [short Modal measurement and opt-in first-token example](MEMORY.md#short-joint2-fit-and-generation-on-modal)
 cover training, saving and eight paired replies on an A10 with one CPU core
-and 6 GiB of host RAM. The formatting example uses a raw strength and a fresh
+and 3.5 GiB of host RAM. The formatting example uses a raw strength and a fresh
 neutral cache after the first token.
 
 ## Shared response packages and prior studies

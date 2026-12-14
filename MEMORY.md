@@ -2,9 +2,9 @@
 
 ## Short Joint2 fit and generation on Modal
 
-A 2026-12-14 run completed on **one A10, one physical CPU core and 6144 MiB
-of host RAM** with equal requests and limits. This was the smallest tested
-box for the [exact job](docs/modal-boxes.json). The run used a cached image,
+A 2026-12-14 run completed on **one A10, one physical CPU core and 3584 MiB
+of host RAM** with equal requests and limits. This is the smallest box
+that reproduced the reference artifact and output tokens twice for the [exact job](docs/modal-boxes.json). The run used a cached image,
 NF4 weights, BF16 compute, 208 targets, a rank-16 Joint2 fit with batch two
 and 32 updates. The longest teacher input used 87 of 128 tokens. These
 measurements cover this panel only. Recheck longer prompts, other batch sizes
@@ -12,17 +12,23 @@ and full training schedules.
 
 | Stage | Elapsed | Peak device memory |
 | --- | ---: | ---: |
-| Setup and saving | 57.38 s | 19723 MiB |
-| Teachers, fit and probes | 180.51 s | 19723 MiB |
-| Strength zero and one unloaded check | 20.08 s | 19287 MiB |
-| Loading the saved adapter and active replies | 13.02 s | 19287 MiB |
+| Setup and saving | 56.44 s | 19722 MiB |
+| Teachers, fit and probes | 170.91 s | 19722 MiB |
+| Strength zero and one unloaded check | 19.69 s | 19286 MiB |
+| Loading the saved adapter and active replies | 12.82 s | 19286 MiB |
 
-The whole app cost **$0.08345** before credits. It includes both sides of
+The whole app cost **$0.07861** before credits. It includes both sides of
 eight held-out pairs at up to 28 tokens each. The 32 optimizer updates took
-164.47 seconds within the fit. Total worker time was 274.12 seconds including
-bookkeeping. The first update finished 78.08 seconds from GPU submission and
-81.01 seconds from the warm launcher. An earlier cold image preparation took
+155.70 seconds within the fit. Total worker time was 262.99 seconds including
+bookkeeping. The first update finished 76.62 seconds from GPU submission and
+79.45 seconds from the warm launcher. An earlier cold image preparation took
 316.7 seconds before GPU submission. The app charge excludes earlier trials.
+
+A second 3.5 GiB worker returned the same saved bytes and all eight pairs
+at $0.07981. Its first update took 107.00 seconds from submission, including
+32.48 seconds before the worker started. One 3 GiB run completed and passed
+the formatting check, but the first update took 144.08 seconds, its outputs
+differed and it cost $0.11500. This is why the reference still uses 3.5 GiB.
 
 ### First-token steering for a list
 
@@ -123,7 +129,7 @@ are already included in the app charge.
 
 | Profile | GPU, host GiB | App setup + time to first update | Fit USD | Replay USD | App USD |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `glimmer-30b` | A10, 6 | 81.011 s | 0.04958 | 0.00998 | 0.08345 |
+| `glimmer-30b` | A10, 3.5 | 79.454 s | 0.04607 | 0.00962 | 0.07861 |
 
 Fit covers the timed optimizer updates.
 Replay includes matched controls and generation with the saved particle adapter.

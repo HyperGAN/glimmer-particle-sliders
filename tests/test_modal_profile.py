@@ -27,7 +27,7 @@ def test_paired_text_measurement(model):
     assert not set(panel["train"]).intersection(panel["held"])
     assert job["formulation"] == "particle-joint2-r16-v1"
     assert job["batch_size"] == 2
-    assert box == {"gpu": "A10", "cpu": 1, "memory": 6144}
+    assert box == {"gpu": "A10", "cpu": 1, "memory": 3584}
     assert measured["schema"] == "particle-slider-paired-measurement-v1"
     assert measured["profile_sha256"] == digest(dict(model=model, box=box, workload=job))
     assert len(bytes.fromhex(measured["adapter_sha256"])) == 32
@@ -37,7 +37,7 @@ def test_paired_text_measurement(model):
     )
     assert 0 < measured["app_usd"] < 1
     assert measured["backprop_timer"] == "optimizer"
-    assert measured["worker_hour_usd"] == 1.0853
+    assert measured["worker_hour_usd"] == 1.0653
     replay = job["sampling"]
     assert len(panel["held"]) == replay["pairs"] == 8
     assert replay["adapter"] == "particle" and replay["strength"] == 2.0
@@ -56,3 +56,10 @@ def test_paired_text_measurement(model):
     assert len(job["shard_sha256"]) == 2
     assert job["storage"] == "nf4" and job["targets"] == 208
     assert job["updates"] == 32 and job["horizon"] == 128
+    evidence = entry["evidence"]
+    assert evidence["active_exact"] == 6 and evidence["control_exact"] == 0
+    assert evidence["fresh"] == 7
+    replay_s = sum(phases[k]["seconds"] for k in ("attached", "control"))
+    usd = (measured["backprop_seconds"] + replay_s) * measured["worker_hour_usd"] / 3600
+    assert abs(usd - evidence["fit_replay_worker_usd"]) < .000001
+    assert 0 < usd <= measured["app_usd"]
