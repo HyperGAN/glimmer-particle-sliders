@@ -1,0 +1,164 @@
+{
+  "schema": "sliders-provider-metrics-v1",
+  "provider": "modal",
+  "models": {
+    "glimmer-30b": {
+      "repository": "HyperGAN/glimmer-particle-sliders",
+      "hf_base_model": "meta-models/Muse-Glimmer-30B",
+      "modality": "llm",
+      "local_worker_only": false,
+      "status": "measured",
+      "reference": {
+        "trial": "gl-a10-07",
+        "date_utc": "2026-12-14",
+        "box": {
+          "gpu": "A10",
+          "cpu": 0.5,
+          "memory": 3584
+        },
+        "profile_sha256": "8f539ffe66b924ec3b67f37f0d33cf15da5ce4fb001efdba484ee36a6115f918",
+        "workload": {
+          "checkpoint_sha256": "94d613e3b875d4c470a209bdb8934fe2f3bf77ed7d991b0af947178a7f030025",
+          "model_revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68",
+          "trainer": "native-text-response",
+          "formulation": "particle-joint2-r16-v1",
+          "precision": "nf4-bf16",
+          "storage": "nf4",
+          "size": 87,
+          "size_unit": "prompt_tokens",
+          "updates": 32,
+          "batch_size": 2,
+          "training_prompts": 4,
+          "sampling_steps": 28,
+          "horizon": 128,
+          "seed": 7,
+          "rates": {
+            "g": 0.001,
+            "d": 0.018,
+            "particle": 0.03
+          },
+          "targets": 208,
+          "sampling": {
+            "adapter": "particle",
+            "pairs": 8,
+            "strength": 2.0,
+            "unloaded_controls": 1,
+            "max_prompt_tokens": 67,
+            "decoding": "greedy",
+            "max_new_tokens": 28,
+            "schedule": "first-token-neutral-prefill",
+            "sampler_sha256": "f8c16f922e9bff8c88edd7a92713ea7bfa4686725473666a23d8c57a2aba1cd4",
+            "repeated_prompts": 1
+          },
+          "panel_sha256": "cab50afdb8dd4cd92adacbbb783e48b024543836417512b6f1908d73bb869d1e",
+          "runtime_sha256": "cd8b89982d0fd50a7af4173eb4c4a73f1510bf5cdbfc40ae84066a375603e097",
+          "shard_sha256": {
+            "model-00001-of-00002.safetensors": "8eef61530e1283642c77ce2e6721feb5c6f348fa055c00e90f2844a136372694",
+            "model-00002-of-00002.safetensors": "b58cc2144ba1ba1af4420f67f4ca3ced7f09298510b80464cc75018a0be14381"
+          }
+        },
+        "workload_sha256": "94ae95cb4a58191c1eda9ebadfcf28f3e06a065b0da2625360f5e60e405d2d3b",
+        "telemetry": {
+          "receipt_sha256": "e84091ca319b45ab0bbde5f5c04f454d9cf7b52cda018da67c13d394ba26a280",
+          "adapter_sha256": "707133dd14788d73a076c16de6e1e6f4900d1bc919eb7e81a40c38511b98bc33",
+          "method": "phase_poll",
+          "gpu_name": "NVIDIA A10",
+          "vram_capacity_mib": 22609,
+          "vram_mib": {
+            "setup": 18821,
+            "teacher": 18893,
+            "backprop": 19721,
+            "training": 19721,
+            "export": 19721,
+            "reload": 19233,
+            "control": 19285,
+            "attached": 19285,
+            "sampling": 19285,
+            "replay": 19285,
+            "overall": 19721
+          },
+          "phase_seconds": {
+            "setup": 53.6454,
+            "teacher": 4.4423,
+            "fit": 164.0128,
+            "export": 0.6883,
+            "reload": 0.7803,
+            "control": 19.1373,
+            "attached": 11.7136
+          },
+          "cuda_reserved_mib": 19428,
+          "cuda_allocated_mib": 19286,
+          "process_rss_mib": 61529,
+          "cgroup_observed_mib": 61461,
+          "process_cpu_seconds": 250.3
+        },
+        "startup": {
+          "dispatch_seconds": 2.9723,
+          "worker_first_seconds": 71.8456,
+          "first_update_seconds": 74.8179,
+          "launcher_to_first_seconds": 76.4105,
+          "app_setup_seconds": 1.5926
+        },
+        "timing": {
+          "backprop_seconds": 153.3243,
+          "backprop_timer": "optimizer",
+          "replay_seconds": 31.6312,
+          "worker_seconds": 262.3438,
+          "wall_after_submit_seconds": 272.905,
+          "launcher_to_finish_seconds": 274.4976
+        },
+        "cost": {
+          "app_usd": 0.07832625,
+          "app_resources_usd": {
+            "gpu": 0.07286723,
+            "ram": 0.00206089,
+            "cpu": 0.00339813,
+            "egress": 0.0
+          },
+          "worker_hour_usd": 1.04165,
+          "worker_interval_estimate": {
+            "backprop_usd": 0.04436396,
+            "replay_usd": 0.0091524,
+            "combined_usd": 0.05351636
+          },
+          "replay_breakdown_estimate_usd": {
+            "reload": 0.00022578,
+            "control": 0.00553732,
+            "attached": 0.0033893
+          },
+          "positive_outcomes": 6,
+          "app_usd_per_positive": 0.01305438
+        },
+        "same_request": {
+          "completions": 2,
+          "passes": 2,
+          "first_min_seconds": 74.8179,
+          "first_max_seconds": 92.5713
+        },
+        "evidence": {
+          "trial": "gl-a10-07",
+          "scope": "measured_workload",
+          "peak_basis": "sampled_device_mib",
+          "screen": "text_pass",
+          "changed": 7,
+          "pairs": 8,
+          "neutral_checks": 1,
+          "attached_samples": 8,
+          "fresh": 7,
+          "control_exact": 0,
+          "active_exact": 6,
+          "teacher_s": 4.4423,
+          "fit_phase_s": 164.0128,
+          "replay_s": 31.6311,
+          "active_s": 11.7136,
+          "worker_first_s": 71.8456,
+          "dispatch_s": 2.9723,
+          "backprop_worker_usd": 0.04436396,
+          "replay_worker_usd": 0.00915237,
+          "fit_replay_worker_usd": 0.05351633,
+          "receipt_sha256": "e84091ca319b45ab0bbde5f5c04f454d9cf7b52cda018da67c13d394ba26a280"
+        }
+      }
+    }
+  }
+}

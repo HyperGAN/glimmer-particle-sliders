@@ -141,3 +141,26 @@ Fit covers the timed optimizer updates.
 Replay includes matched controls and generation with the saved particle adapter.
 The startup column includes this app’s setup. Any separate weight preparation
 job has its own duration and cost.
+
+## Measured Sliders provider jobs
+
+The [provider catalog](docs/modal-provider.json) covers the following fixed
+GPU jobs measured on December 14, 2026. Each job trained a particle, saved
+it, reloaded it and sampled against matched controls. Check the exact
+`workload` and checkpoint before using these observations for planning.
+Fresh training defaults can differ from the measured formulation.
+
+| App model | Trial | GPU / cores / host MiB | Train MiB | Sample MiB | Attached MiB | Job max MiB | First s | App USD | Screen |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `glimmer-30b` | `gl-a10-07` | A10 / 0.5 / 3584 | 19,721 | 19,285 | 19,285 | 19,721 | 74.82 | 0.07833 | `text_pass` |
+
+* `glimmer-30b` used `particle-joint2-r16-v1`, `nf4-bf16`, 32 updates and 8 matched pairs.
+
+**Train** covers teacher preparation and fit. **Sample** covers both arms and
+**Attached** isolates active generation where available. The job maximum
+includes setup, export and reload. Readings can miss spikes. **First** runs
+from submission through update one. App USD includes training and all replay
+before credits. These observations leave general memory budgets unchanged.
+
+See the [field guide](https://github.com/HyperGAN/particle-slider-runner/blob/develop/docs/provider-metrics.md)
+for startup clocks, wall time, itemized charges, evidence and measurement limits.
