@@ -44,14 +44,14 @@ def test_installed_identity_and_dependency_split(installed_product_root):
     import particle_sliders.engine as game
     assert Path(glimmer_modern.__file__).resolve().parent == installed_product_root
     assert 'site-packages' in inspect.getsourcefile(game.ConditionalParticleGAN)
-    assert importlib.metadata.version('particlegan') == '0.18.0'
+    assert importlib.metadata.version('particlegan') == '0.18.1'
     assert importlib.metadata.version('hndl') == '0.10.0'
     assert 'glimmer_slider.upstream' not in sys.modules
     assert 'glimmer_slider.training' not in sys.modules
     from glimmer_modern.provenance import verify_sources
     _, identity = verify_sources()
-    assert identity['core_commit'] == '9700a8efb031fb0f52380578ab9a4ec8e9c1393a'
-    assert identity['hypergan_commit'] == 'ea6e227fbe63b26b0129390d2589ea6ab1316ee7'
+    assert identity['core_commit'] == '9e3a89867cf98109c0cc8e8ef7800449697bfdd9'
+    assert identity['hypergan_commit'] == '872f00cf5535280c3eb54c18cd1ba1f2b01f1922'
 
 
 @pytest.mark.parametrize('output_width', [4, 12])
