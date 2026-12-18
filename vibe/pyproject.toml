@@ -4,15 +4,28 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "glimmer-particle-vibe"
-version = "0.2.0"
+version = "0.3.0"
 description = "Train and sample Muse Glimmer 30B text vibes with the joint2 (particle-joint2-r16-v1) recipe"
 requires-python = ">=3.11"
 dependencies = [
-    "particle-sliders-vibe[text,glimmer] @ git+https://github.com/HyperGAN/particle-sliders.git@d19d573645001a4bdffebe933d79911319965d21#subdirectory=packages/particle-sliders-vibe",
+    # Shared sampler core (HyperGAN/particle-sliders#702, draft). Re-pin to the
+    # merged commit once it lands. Vibe's text-engine extra still pins core
+    # 8e4f2c4b, so core comes from the pin below and the rest of Vibe's
+    # text, text-engine and glimmer extras is listed here (as qwen4 does).
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@105b6804fede1de032405f68797e7abe87a173d8#subdirectory=packages/particle-sliders-core",
+    "particle-sliders-vibe @ git+https://github.com/HyperGAN/particle-sliders.git@105b6804fede1de032405f68797e7abe87a173d8#subdirectory=packages/particle-sliders-vibe",
+    "particlegan==0.17.0",
+    "torch==2.13.0", "pillow>=13,<14", "safetensors==0.8.0", "accelerate==1.16.0",
+    "transformers==5.15.0",
+    "bitsandbytes==0.50.2",
 ]
 
 [project.scripts]
 glimmer-vibe = "glimmer_vibe:main"
+glimmer-slider-server = "glimmer_openai:main"
+
+[project.entry-points."particle_sliders.samplers"]
+glimmer-30b = "glimmer_sampler:GlimmerSampler"
 
 [tool.setuptools]
-py-modules = ["glimmer_vibe"]
+py-modules = ["glimmer_vibe", "glimmer_sampler", "glimmer_openai"]
