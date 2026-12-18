@@ -23,6 +23,32 @@ publication from the saved RAW. [Shared training implementation](https://github.
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
+## Sample with sliders: CLI, HTTP, MCP and OpenAI chat
+
+The `./vibe` package registers Glimmer with the shared sampler core
+([particle-sliders `docs/samplers.md`](https://github.com/HyperGAN/particle-sliders/blob/105b6804fede1de032405f68797e7abe87a173d8/docs/samplers.md)),
+so agents and scripts render exactly as sliders.ntcai.xyz does: the shared
+Vibe text model, greedy decoding, dose = strength × each slider's searched
+alpha, and two or more sliders merged first into one lossless Vibe union.
+
+```sh
+export GLIMMER_SNAPSHOT="$MODEL_SNAPSHOT" PARTICLE_SLIDERS_TOKEN=sldr_...
+.venv-text/bin/particle-slider-sampler sample glimmer-30b --prompt "Welcome a friend to a library." \
+    --slider sl_0123...:1 --slider ./rhyming/slider.safetensors:-0.5
+.venv-text/bin/particle-slider-sampler merge glimmer-30b sl_aaa...:1 sl_bbb...:0.5 --mode native
+.venv-text/bin/particle-slider-sampler mcp                 # stdio MCP server for agents
+.venv-text/bin/glimmer-slider-server --port 8920          # core JSON routes + /v1/chat/completions
+curl -s localhost:8920/v1/chat/completions -d '{"model": "glimmer-30b",
+  "messages": [{"role": "user", "content": "Welcome a friend to a library."}],
+  "sliders": ["sl_0123...:1"], "stream": true}'
+```
+
+Options: `max_tokens` (up to 8192), `system` (text before the prompt in the
+single user turn), `compare` (also return the sliders-off reply) and `format`
+(`txt` or `json`). The chat route is single-turn and greedy; `temperature` is
+ignored. There is no ComfyUI node: ComfyUI hosts diffusion graphs, not a 30B
+streaming chat model.
+
 ## Shared response packages and prior studies
 
 **Calculated memory:** Native NF4 text-response training: **28 GiB GPU / 14 GiB host**, batch 2/128 tokens, checkpointed. Same Muse-Glimmer backbone as the other Glimmer interface. [Full memory ledger and limits](MEMORY.md). These are planning estimates, not measured peaks.
