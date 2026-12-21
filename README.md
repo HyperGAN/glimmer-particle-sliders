@@ -4,7 +4,7 @@
 
 ## Train a text vibe with the joint2 recipe
 
-Describe the style in one phrase to train a slider for Muse Glimmer 30B. The native CUDA worker uses ParticleGAN 0.18.1 with Unified v20. Fresh fits train the `particle-joint2-r16-v1` formulation, the current leaderboard winner (Particle Sliders Core 0.18.1). It fits rank-16, alpha-8 shared-net attention branches, each with its own down, router and zero-initialized up, routed through one shared 256 × 4 particle bank and one shared width-384 mixing net. On each matched continuation, the joint2 critic reads the [candidate, teacher, neutral] last-token triplet in one width-128 spectrally normalized encoder and scores `0.5 * (J(c, t, n) - J(t, c, n))`, mean-pooled, so the teacher itself scores exactly zero. Archived `anima-2b-v2` (cycle28) RAWs still load. Training uses common noise σ = 0.15, response scale 1 and live RAW weights. The default run qualifies at least 16 teaching contexts, trains for 32 updates on a 128-step optimizer schedule, and calibrates strength on finished replies. The trainer keeps distinct teaching tasks separate from ranking and confirmation. Export requires intact replies and positive measured gain on both panels, then token-for-token replay with the selected strength and schedule.
+Describe the style in one phrase to train a slider for Muse Glimmer 30B. The native CUDA worker uses ParticleGAN 0.19.1 with Unified v21. Fresh fits train the `particle-joint2-r16-v1` formulation, the current leaderboard winner (Particle Sliders Core 0.19.1). It fits rank-16, alpha-8 shared-net attention branches, each with its own down, router and zero-initialized up, routed through one shared 256 × 4 particle bank and one shared width-384 mixing net. On each matched continuation, the joint2 critic reads the [candidate, teacher, neutral] last-token triplet in one width-128 spectrally normalized encoder and scores `0.5 * (J(c, t, n) - J(t, c, n))`, mean-pooled, so the teacher itself scores exactly zero. Archived `anima-2b-v2` (cycle28) RAWs still load. Training uses common noise σ = 0.15, response scale 1 and live RAW weights. The default run qualifies at least 16 teaching contexts, trains for 32 updates on a 128-step optimizer schedule, and calibrates strength on finished replies. The trainer keeps distinct teaching tasks separate from ranking and confirmation. Export requires intact replies and positive measured gain on both panels, then token-for-token replay with the selected strength and schedule.
 
 A two-update run on the frozen pretrained model changed the up-projection weights of all 208 attention adapter branches. Reloading RAW reproduced the trained hidden response exactly, and strength zero reproduced the frozen response. [Native fit receipt](docs/anima-v2-native-smoke.json); that run predates the joint2 port and used the cycle28 profile.
 
@@ -21,7 +21,7 @@ Omit `--adapter` to generate with the base model. The run directory contains the
 
 Once `fit-complete.json` exists, use `--resume-fit` with the original `--out`
 or `--fit-source PRIOR_RUN` with a new `--out` to finish qualification and
-publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/173af95a179139a791229c451ffcbcc7a5fff4aa/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
+publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/344f5db6a8736da69a6b3c56d0d1bf106ec6ae2d/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
@@ -34,7 +34,7 @@ neutral cache after the first token.
 
 **Calculated memory:** Native NF4 text-response training: **28 GiB GPU / 14 GiB host**, batch 2/128 tokens, checkpointed. Same Muse-Glimmer backbone as the other Glimmer interface. [Full memory ledger and limits](MEMORY.md). These are planning estimates, not measured peaks.
 
-The separate HNDL CPU fixture and native response study also use core
+The separate HNDL CPU fixture and native response study retain core
 **0.18.1** and ParticleGAN **0.18.1**. Use the Joint2 text workflow above
 for fresh Vibe training. Older measurements retain their original runtime.
 The [previous CPU fixture and native response study](https://github.com/HyperGAN/glimmer-particle-sliders/tree/fbc67492e6973300b458a78aaf9cb4dc62231de3)
