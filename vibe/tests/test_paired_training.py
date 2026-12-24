@@ -31,11 +31,11 @@ def make_host():
 
 
 @pytest.mark.parametrize("formulation, releases", [
-    (CYCLE28_PROFILE, ("0.16.2", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.19.1")),
-    (PROFILE, ("0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.19.1")),
+    (CYCLE28_PROFILE, ("0.16.2", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.19.1", "0.20.0")),
+    (PROFILE, ("0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.19.1", "0.20.0")),
 ])
 def test_published_raw_geometry_loads_without_a_fit(tmp_path, formulation, releases):
-    assert version("particlegan") == version("particle-sliders-core") == "0.19.1"
+    assert version("particlegan") == version("particle-sliders-core") == "0.20.0"
     host = make_host()
     tokens = torch.tensor([[3, 4, 5]])
     with torch.no_grad():
@@ -76,7 +76,7 @@ def test_fresh_native_response_and_raw_replay(tmp_path):
     meta = fit(host, rows, raw, steps=2)
     assert meta["formulation"] == PROFILE == "particle-joint2-r16-v1"
     assert meta["geometry"] == geometry(PROFILE)
-    assert (meta["particlegan"], meta["preset"]) == ("0.19.1", "unified_v21")
+    assert (meta["particlegan"], meta["preset"]) == ("0.20.0", "unified_v22")
     adapter = host.mixer.adapters["training"]
     assert all(isinstance(branch, SharedNetBranch) for branch in adapter.branches)
     assert {id(branch.net) for branch in adapter.branches} == {id(adapter.net)}
