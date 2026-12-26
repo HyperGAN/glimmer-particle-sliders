@@ -37,7 +37,7 @@ def test_source_lock_relocation_and_cleared_core_pin():
     from glimmer_modern.provenance import verify_sources
     from glimmer_modern import PROTOCOL, INITIALIZATION_POLICY
     _,identity=verify_sources()
-    assert identity['core_commit']=='2ce2b835e326b48d1316dfcc4a9b628a7d84e82c'
+    assert identity['core_commit']=='34a7273c172cf4d6c3863c7e17137f876519c755'
     assert PROTOCOL=='glimmer-modern-final-hidden-hg-hndl-engine-v6-cpu'
     assert INITIALIZATION_POLICY=='cpu-sha256-component-streams-v1'
 
