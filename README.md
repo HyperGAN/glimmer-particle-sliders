@@ -21,7 +21,7 @@ Omit `--adapter` to generate with the base model. The run directory contains the
 
 Once `fit-complete.json` exists, use `--resume-fit` with the original `--out`
 or `--fit-source PRIOR_RUN` with a new `--out` to finish qualification and
-publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/a48e456168fe910549348a4f28a48ad905144215/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
+publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/a1719f31d3369630c208894077262f1f17abd64c/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
@@ -34,8 +34,8 @@ neutral cache after the first token.
 
 **Calculated memory:** Native NF4 text-response training: **28 GiB GPU / 14 GiB host**, batch 2/128 tokens, checkpointed. Same Muse-Glimmer backbone as the other Glimmer interface. [Full memory ledger and limits](MEMORY.md). These are planning estimates, not measured peaks.
 
-The separate HNDL CPU fixture and native response study retain core
-**0.18.1** and ParticleGAN **0.18.1**. Use the Joint2 text workflow above
+The separate HNDL CPU fixture and native response study also use core
+**0.20.0** and ParticleGAN **0.20.0**. Use the Joint2 text workflow above
 for fresh Vibe training. Older measurements retain their original runtime.
 The [previous CPU fixture and native response study](https://github.com/HyperGAN/glimmer-particle-sliders/tree/fbc67492e6973300b458a78aaf9cb4dc62231de3)
 used shared core 0.15.2 and ParticleGAN 0.11.1. Load their checkpoints with
@@ -75,7 +75,7 @@ to its original source and does not guide current runs.
 The default root package admits only its synthetic CPU fixture; it does not
 load pretrained Glimmer. The native package requires its exact model assets,
 BF16/NF4 numerical policy, source locks and explicit device/resource admission.
-The native package uses `release-0.18.1` with the explicit `continuous` domain
+The native package uses `release-0.20.0` with the explicit `continuous` domain
 for its full 6,656-wide response.
 
 [Learning-rate controls](LEARNING-RATES.md) expose the exact saved tied options;

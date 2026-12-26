@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-DEFAULT_RECIPE = "unified_v20"
+DEFAULT_RECIPE = "unified_v22"
 
 from particle_sliders.inference import InferenceBackend, InferenceBinding, native_identity
 from particle_sliders.lifecycle import Binding, EvaluationRows, SessionConfig
