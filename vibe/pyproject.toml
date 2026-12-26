@@ -8,11 +8,11 @@ version = "0.2.0"
 description = "Train and sample Muse Glimmer 30B text vibes with the joint2 (particle-joint2-r16-v1) recipe"
 requires-python = ">=3.11"
 dependencies = [
-    "particle-sliders-vibe[text,glimmer] @ git+https://github.com/HyperGAN/particle-sliders.git@d19d573645001a4bdffebe933d79911319965d21#subdirectory=packages/particle-sliders-vibe",
+    "particle-sliders-vibe[text,glimmer] @ git+https://github.com/HyperGAN/particle-sliders.git@a1719f31d3369630c208894077262f1f17abd64c#subdirectory=packages/particle-sliders-vibe",
 ]
 
 [project.scripts]
 glimmer-vibe = "glimmer_vibe:main"
 
 [tool.setuptools]
-py-modules = ["glimmer_vibe"]
+py-modules = ["glimmer_vibe", "glimmer_first_token"]

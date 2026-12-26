@@ -1,0 +1,115 @@
+{
+  "schema": "particle-slider-modal-boxes-v1",
+  "profiles": {
+    "glimmer-30b": {
+      "box": {
+        "gpu": "A10",
+        "cpu": 0.5,
+        "memory": 3584
+      },
+      "workload": {
+        "checkpoint_sha256": "94d613e3b875d4c470a209bdb8934fe2f3bf77ed7d991b0af947178a7f030025",
+        "model_revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68",
+        "trainer": "native-text-response",
+        "formulation": "particle-joint2-r16-v1",
+        "precision": "nf4-bf16",
+        "storage": "nf4",
+        "size": 87,
+        "size_unit": "prompt_tokens",
+        "updates": 32,
+        "batch_size": 2,
+        "training_prompts": 4,
+        "sampling_steps": 28,
+        "horizon": 128,
+        "seed": 7,
+        "rates": {
+          "g": 0.001,
+          "d": 0.018,
+          "particle": 0.03
+        },
+        "targets": 208,
+        "sampling": {
+          "adapter": "particle",
+          "pairs": 8,
+          "strength": 2.0,
+          "unloaded_controls": 1,
+          "max_prompt_tokens": 67,
+          "decoding": "greedy",
+          "max_new_tokens": 28,
+          "schedule": "first-token-neutral-prefill",
+          "sampler_sha256": "f8c16f922e9bff8c88edd7a92713ea7bfa4686725473666a23d8c57a2aba1cd4",
+          "repeated_prompts": 1
+        },
+        "panel_sha256": "cab50afdb8dd4cd92adacbbb783e48b024543836417512b6f1908d73bb869d1e",
+        "runtime_sha256": "cd8b89982d0fd50a7af4173eb4c4a73f1510bf5cdbfc40ae84066a375603e097",
+        "shard_sha256": {
+          "model-00001-of-00002.safetensors": "8eef61530e1283642c77ce2e6721feb5c6f348fa055c00e90f2844a136372694",
+          "model-00002-of-00002.safetensors": "b58cc2144ba1ba1af4420f67f4ca3ced7f09298510b80464cc75018a0be14381"
+        }
+      },
+      "measurement": {
+        "schema": "particle-slider-paired-measurement-v1",
+        "profile_sha256": "8f539ffe66b924ec3b67f37f0d33cf15da5ce4fb001efdba484ee36a6115f918",
+        "adapter_sha256": "707133dd14788d73a076c16de6e1e6f4900d1bc919eb7e81a40c38511b98bc33",
+        "first_update_seconds": 74.8179,
+        "app_setup_seconds": 1.5926,
+        "launcher_to_first_seconds": 76.4105,
+        "worker_seconds": 262.3438,
+        "app_usd": 0.07832625,
+        "worker_hour_usd": 1.04165,
+        "backprop_seconds": 153.3243,
+        "backprop_timer": "optimizer",
+        "date_utc": "2026-12-14",
+        "phases": {
+          "setup": {
+            "seconds": 59.403,
+            "device_peak_mib": 19721,
+            "reserved_peak_mib": 19428,
+            "allocated_peak_mib": 18745
+          },
+          "training": {
+            "seconds": 168.4551,
+            "device_peak_mib": 19721,
+            "reserved_peak_mib": 19428,
+            "allocated_peak_mib": 19286
+          },
+          "control": {
+            "seconds": 19.1373,
+            "device_peak_mib": 19285,
+            "reserved_peak_mib": 18990,
+            "allocated_peak_mib": 18922
+          },
+          "attached": {
+            "seconds": 12.4939,
+            "device_peak_mib": 19285,
+            "reserved_peak_mib": 18990,
+            "allocated_peak_mib": 18922
+          }
+        }
+      },
+      "evidence": {
+        "trial": "gl-a10-07",
+        "scope": "measured_workload",
+        "peak_basis": "sampled_device_mib",
+        "screen": "text_pass",
+        "changed": 7,
+        "pairs": 8,
+        "neutral_checks": 1,
+        "attached_samples": 8,
+        "fresh": 7,
+        "control_exact": 0,
+        "active_exact": 6,
+        "teacher_s": 4.4423,
+        "fit_phase_s": 164.0128,
+        "replay_s": 31.6311,
+        "active_s": 11.7136,
+        "worker_first_s": 71.8456,
+        "dispatch_s": 2.9723,
+        "backprop_worker_usd": 0.04436396,
+        "replay_worker_usd": 0.00915237,
+        "fit_replay_worker_usd": 0.05351633,
+        "receipt_sha256": "e84091ca319b45ab0bbde5f5c04f454d9cf7b52cda018da67c13d394ba26a280"
+      }
+    }
+  }
+}
