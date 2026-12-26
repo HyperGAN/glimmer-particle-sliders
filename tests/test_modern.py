@@ -50,7 +50,7 @@ def test_installed_identity_and_dependency_split(installed_product_root):
     assert 'glimmer_slider.training' not in sys.modules
     from glimmer_modern.provenance import verify_sources
     _, identity = verify_sources()
-    assert identity['core_commit'] == '34a7273c172cf4d6c3863c7e17137f876519c755'
+    assert identity['core_commit'] == '8648327d94919549e57a06978dad1c800f3995f9'
     assert identity['hypergan_commit'] == 'c667a8eb5d4be43484be6c519d378f53c1d8f1ac'
 
 
@@ -139,6 +139,25 @@ def test_cpu_config_defaults_to_raw_without_ema(config,tmp_path):
             run.export_inference(selection='ema')
     with open_inference(artifact,operation='response',native_request={'ids':ids}) as inference:
         assert torch.equal(inference.response(ids=ids,strength=.5),expected)
+
+
+def test_hndl_delivery_reopens_without_changing_the_training_model(config, tmp_path):
+    from particle_sliders.execution.session_worker import deliver_native, save_checkpoint
+    from particle_sliders.export_v2 import EXPORT_V2, verify_receipt
+
+    full, adapter = tmp_path / 'training.pt', tmp_path / 'adapter.pt'
+    ids = [1, 10, 12]
+    with open_response(config) as run:
+        run.train()
+        trained = run.checkpoint()['sha256']
+        off = run.game.backend.response(ids=ids, strength=0.)
+        record = save_checkpoint(run, full, EXPORT_V2)
+        deliver_native(run, adapter, checkpoint=full, policy=EXPORT_V2)
+        assert verify_receipt(adapter)['training_sha256'] == record['sha256']
+        assert run.checkpoint()['sha256'] == trained
+    with open_inference(adapter, operation='response', native_request={'ids': ids}) as probe:
+        assert torch.equal(off, probe.response(ids=ids, strength=0.))
+        assert not torch.equal(off, probe.response(ids=ids, strength=1.))
 
 
 def test_shared_updates_exact_resume_raw_and_native_only(config,tmp_path):
