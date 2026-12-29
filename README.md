@@ -26,7 +26,7 @@ LoRA use that teacher. Keep the `.export-v2.json` receipts with
 
 Once `fit-complete.json` exists, use `--resume-fit` with the original `--out`
 or `--fit-source PRIOR_RUN` with a new `--out` to finish qualification and
-publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/51825a6435ab1a4803fc091b138735025e3d1a54/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
+publication from the saved RAW. [Shared training implementation](https://github.com/HyperGAN/particle-sliders/tree/6a11333fa8a07b7438434d629e99a8b440c41286/packages/particle-sliders-vibe#train-and-sample-a-text-vibe).
 
 In the earlier rhyme qualification on four held-out prompts, the selected constant strength of 2.0 raised mean rhyme score by 0.053 on a 0–1 scale. Most of the gain came from one prompt.
 
